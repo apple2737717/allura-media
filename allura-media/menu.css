@@ -1,0 +1,63 @@
+/* Navbar dropdowns (see menu.js): a compact list under the link, above the fixed header. */
+.menu-caret {
+  display: inline-block; margin-left: 4px; font-size: 11px; line-height: 1;
+  transition: transform .5s cubic-bezier(.19, 1, .22, 1);
+}
+[data-menu].menu-open .menu-caret { transform: rotate(45deg); }
+[data-menu].menu-open::after { transform: scaleX(1) !important; transform-origin: left !important; }
+
+.dropdown {
+  position: fixed; z-index: 30; /* above the header (20) so the pointer never crosses it */
+  padding-top: 10px;            /* invisible bridge between the link and the list */
+  min-width: 240px; font-family: "Outfit", system-ui, sans-serif;
+  visibility: hidden; opacity: 0; transform: translateY(-6px);
+  transition: opacity .25s, transform .4s cubic-bezier(.19, 1, .22, 1), visibility 0s .4s;
+}
+.dropdown.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .25s, transform .4s cubic-bezier(.19, 1, .22, 1), visibility 0s; }
+.dropdown ul, .dropdown .dropdown-all { background: #111; color: #fff; }
+.dropdown ul {
+  list-style: none; padding: 8px; border: 1px solid rgba(255,255,255,.12); border-bottom: 0; border-radius: 12px 12px 0 0;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+.dropdown li a {
+  display: block; padding: 9px 12px; border-radius: 8px; font-size: 14.5px; letter-spacing: -.01em; white-space: nowrap;
+  transition: background .2s, padding .3s cubic-bezier(.19, 1, .22, 1);
+}
+.dropdown li a:hover, .dropdown li a:focus-visible { background: rgba(255,255,255,.1); padding-left: 16px; outline: none; }
+.dropdown .dropdown-all {
+  display: flex; justify-content: space-between; gap: 16px; padding: 13px 20px; font-size: 14px;
+  border: 1px solid rgba(255,255,255,.12); border-top: 1px solid rgba(255,255,255,.12); border-radius: 0 0 12px 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35); transition: background .2s;
+}
+.dropdown .dropdown-all span { transition: transform .4s cubic-bezier(.19, 1, .22, 1); }
+.dropdown .dropdown-all:hover { background: #1c1c1c; }
+.dropdown .dropdown-all:hover span { transform: translateX(4px); }
+@media (max-width: 720px) { .dropdown { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dropdown { transition: none; } }
+
+/* Allura Global logo, top left on every page. It sits outside the header (which uses mix-blend-mode)
+   so its colours stay true; menu.js swaps to the white-wordmark version over dark sections. */
+.site-logo { position: fixed; top: 10px; left: var(--gutter, 24px); z-index: 21; display: block; height: 50px; }
+.site-logo img { display: block; height: 100%; width: auto; }
+.site-logo .on-dark, .site-logo.on-dark-bg .on-light { display: none; }
+.site-logo.on-dark-bg .on-dark { display: block; }
+@media (max-width: 720px) { .site-logo { height: 38px; top: 8px; } }
+
+/* Navbar: a dark frosted bar instead of the colour-inverting blend, so the links read clearly over photos,
+   dark sections and light sections alike. Larger text and full-white links for visibility. */
+body > header, body > header.site {
+  mix-blend-mode: normal; min-height: 70px; padding-top: 0; padding-bottom: 0;
+  background: rgba(10,10,12,.62);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; font-size: 15px;
+}
+body > header nav { gap: 26px; }
+body > header nav a { opacity: 1; color: rgba(255,255,255,.88); letter-spacing: -.005em; transition: color .2s; }
+body > header nav a:hover, body > header nav a.active, body > header nav a.menu-open { color: #fff; }
+body > header .cta {
+  padding: 9px 18px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px;
+  transition: background .25s, color .25s, border-color .25s;
+}
+body > header .cta::after { display: none; }
+body > header .cta:hover { background: #fff; color: #000; border-color: #fff; }
+@media (max-width: 1000px) { body > header nav { gap: 16px; } body > header { font-size: 14px; } }

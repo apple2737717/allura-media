@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schema Markup Generator (JSON-LD) | Allura Media</title>
+<meta name="description" content="Free schema markup generator. Create JSON-LD structured data for Organization, LocalBusiness, Article, Product, FAQ, Breadcrumb and Event pages, ready to paste.">
+<link rel="canonical" href="https://www.alluramedia.com/tools/schema-markup-generator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Allura Media">
+<meta property="og:title" content="Schema Markup Generator (JSON-LD) | Allura Media">
+<meta property="og:description" content="Free schema markup generator. Create JSON-LD structured data for Organization, LocalBusiness, Article, Product, FAQ, Breadcrumb and Event pages, ready to paste.">
+<meta property="og:url" content="https://www.alluramedia.com/tools/schema-markup-generator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Schema Markup Generator (JSON-LD) | Allura Media">
+<meta name="twitter:description" content="Free schema markup generator. Create JSON-LD structured data for Organization, LocalBusiness, Article, Product, FAQ, Breadcrumb and Event pages, ready to paste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=10">
+<link rel="stylesheet" href="../menu.css?v=10">
+<link rel="stylesheet" href="../tools/tool.css?v=10">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Schema markup generator",
+      "url": "https://www.alluramedia.com/tools/schema-markup-generator.html",
+      "description": "Free schema markup generator. Create JSON-LD structured data for Organization, LocalBusiness, Article, Product, FAQ, Breadcrumb and Event pages, ready to paste.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Allura Media",
+        "url": "https://www.alluramedia.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.alluramedia.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.alluramedia.com/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Schema markup generator",
+          "item": "https://www.alluramedia.com/tools/schema-markup-generator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does schema markup improve rankings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It isn't a direct ranking factor, but it helps search engines understand your content and can earn rich results that improve click-through rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why JSON-LD rather than microdata?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google recommends JSON-LD. It sits in one block instead of being woven through your HTML, so it's easier to add and maintain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will Google always show rich results?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Valid markup makes a page eligible; Google decides whether to show the enhancement. Markup must also match what's visible on the page."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <span class="brand-slot" aria-hidden="true"></span>
+  <nav aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#works">Case studies</a>
+    <a href="../services.html" data-menu="services">Services</a>
+    <a class="active" href="../tools.html" data-menu="tools">Tools</a>
+    <a href="../blog.html">Blog</a>
+  </nav>
+  <a class="cta" href="../index.html#contact">Let's talk ↗</a>
+</header>
+<a class="site-logo" href="../index.html" aria-label="Allura Global home"><img class="on-light" src="../brand/allura-global-logo.png" alt="Allura Global" width="272" height="200"><img class="on-dark" src="../brand/allura-global-logo-light.png" alt="" width="272" height="200"></a>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../index.html">Home</a></li><li><a href="../tools.html">Tools</a></li><li aria-current="page">Schema markup generator</li>
+  </ol></nav>
+
+  <section class="tool-hero">
+    <div>
+      <p class="cat">SEO tool</p>
+      <h1>Schema markup generator</h1>
+    </div>
+    <div>
+      <p class="lead">Fill in a short form and get valid JSON-LD structured data, the format Google recommends, ready to paste into your page.</p>
+      <ul class="facts"><li>Free</li><li>No sign-up</li><li>Runs in your browser</li></ul>
+    </div>
+  </section>
+
+  <section class="tool-app" id="tool" aria-label="Schema markup generator">
+    <h2 class="app-title">Schema markup generator</h2>
+<div class="cols">
+  <div>
+    <div class="fields"><label class="wide">Schema type
+      <select id="type">
+        <option value="Organization">Organization</option>
+        <option value="LocalBusiness">Local business</option>
+        <option value="Article">Article / blog post</option>
+        <option value="Product">Product</option>
+        <option value="FAQPage">FAQ page</option>
+        <option value="BreadcrumbList">Breadcrumbs</option>
+        <option value="Event">Event</option>
+      </select></label></div>
+    <div id="form" style="margin-top:18px"></div>
+  </div>
+  <div>
+    <h3>Your JSON-LD</h3>
+    <pre class="code" id="out"></pre>
+    <div class="btn-row">
+      <button class="btn" type="button" id="copy">Copy code</button>
+      <a class="btn ghost" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Test in Google ↗</a>
+    </div>
+    <p class="hint" style="margin-top:12px">Paste the code inside your page's &lt;head&gt; or anywhere in the &lt;body&gt;. Only mark up information that's visible on the page.</p>
+  </div>
+</div>
+  </section>
+
+  <article class="tool-content">
+  <section>
+    <h2>What is schema markup?</h2>
+<p><strong>Schema markup</strong> (structured data) is a standard vocabulary, maintained at schema.org, for describing what's on a page in a way machines understand. It tells search engines "this is a product, it costs $49, it has 120 reviews" or "this is an event on 12 May at this venue".</p>
+<p>Search engines use it to understand pages more confidently and, for supported types, to show <strong>rich results</strong> such as review stars, event dates, product prices and breadcrumb trails. AI search tools rely on the same clear signals.</p>
+  </section>
+  <section>
+    <h2>Which schema type should you use?</h2>
+<table>
+  <tr><th>Type</th><th>Use it on</th></tr>
+  <tr><td>Organization</td><td>Your homepage or about page: name, logo, social profiles.</td></tr>
+  <tr><td>Local business</td><td>Location pages for businesses customers visit or that serve an area.</td></tr>
+  <tr><td>Article / BlogPosting</td><td>Blog posts, news and guides.</td></tr>
+  <tr><td>Product</td><td>Individual product pages with price and availability.</td></tr>
+  <tr><td>FAQ page</td><td>Pages with a list of questions and answers.</td></tr>
+  <tr><td>Breadcrumbs</td><td>Any page deeper than the homepage.</td></tr>
+  <tr><td>Event</td><td>Event and webinar pages.</td></tr>
+</table>
+  </section>
+  <section>
+    <h2>How to add the code to your site</h2>
+<ol>
+  <li>Choose a type and fill in the fields. Leave anything you don't have blank; empty fields are removed automatically.</li>
+  <li>Copy the generated <code>&lt;script type="application/ld+json"&gt;</code> block.</li>
+  <li>Paste it into the page's HTML (WordPress and Shopify users can use a header-scripts setting or a code block).</li>
+  <li>Run the page through Google's Rich Results Test, then check Search Console's enhancement reports over the next few weeks.</li>
+</ol>
+  </section>
+  <section>
+    <h2>Why we built it</h2>
+<p>Structured data is one of the quickest technical SEO wins we implement, but hand-writing JSON is error-prone. This generator produces the same clean markup our team ships, without the missing commas.</p>
+  </section>
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Does schema markup improve rankings?</summary><p>It isn&#x27;t a direct ranking factor, but it helps search engines understand your content and can earn rich results that improve click-through rate.</p></details>
+    <details><summary>Why JSON-LD rather than microdata?</summary><p>Google recommends JSON-LD. It sits in one block instead of being woven through your HTML, so it&#x27;s easier to add and maintain.</p></details>
+    <details><summary>Will Google always show rich results?</summary><p>No. Valid markup makes a page eligible; Google decides whether to show the enhancement. Markup must also match what&#x27;s visible on the page.</p></details>
+  </section>
+  </article>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <ul class="tool-cards">
+<li class="tool-card" data-cat="SEO"><a href="serp-snippet-preview.html"><small>SEO</small><strong>Google SERP snippet preview</strong><span>See how your page title, URL and meta description will look in Google search results.</span><em>Open tool →</em></a></li>
+<li class="tool-card" data-cat="SEO"><a href="meta-title-description-generator.html"><small>SEO</small><strong>Meta title &amp; description generator</strong><span>Generate search-ready title tags and meta descriptions from a keyword, brand and benefit.</span><em>Open tool →</em></a></li>
+<li class="tool-card" data-cat="CRO"><a href="cro-page-analyzer.html"><small>CRO</small><strong>CRO page analyzer</strong><span>Upload or paste a page&#x27;s HTML to get a conversion checklist: clarity, CTAs, trust, forms and speed.</span><em>Open tool →</em></a></li>
+    </ul>
+  </section>
+
+  <section class="cta-band">
+    <h2><span class="mask"><span>Want us to run</span></span><span class="mask"><span>the numbers for you?</span></span></h2>
+    <a class="button" href="../index.html#contact">Let's talk ↗</a>
+  </section>
+</main>
+
+<footer>
+  <div class="row"><span>hello@alluramedia.com</span><span>Instagram · LinkedIn · YouTube</span><span>© Allura Media</span></div>
+  <div class="logo" aria-label="Allura Media" data-split></div>
+</footer>
+
+<script src="tool-common.js?v=10"></script>
+<script>
+// Field spec per type: [key, label, default, kind, options]
+const F = (k, l, d = "", kind = "text", opt) => ({ k, l, d, kind, opt });
+const TYPES = {
+  Organization: [F("name", "Organization name", "Allura Media"), F("url", "Website URL", "https://www.alluramedia.com"), F("logo", "Logo URL", "https://www.alluramedia.com/logo.png"),
+    F("description", "Description", "Growth marketing agency: paid media, content, automation, web and search.", "textarea"), F("email", "Email", "hello@alluramedia.com"), F("telephone", "Phone"),
+    F("sameAs", "Social profile URLs (one per line)", "https://www.linkedin.com/company/allura-global/", "textarea")],
+  LocalBusiness: [F("subtype", "Business type", "ProfessionalService", "select", ["LocalBusiness", "ProfessionalService", "Restaurant", "Store", "MedicalBusiness", "HomeAndConstructionBusiness", "AutomotiveBusiness", "FinancialService", "LegalService"]),
+    F("name", "Business name", "Allura Media"), F("url", "Website URL", "https://www.alluramedia.com"), F("image", "Image or logo URL"), F("telephone", "Phone", "+1-555-123-4567"),
+    F("street", "Street address", "123 Main St"), F("city", "City", "Cincinnati"), F("region", "State / region", "OH"), F("postal", "Postal code", "45202"), F("country", "Country code", "US"),
+    F("priceRange", "Price range", "$$"), F("hours", "Opening hours (one per line)", "Mo-Fr 09:00-17:00", "textarea"), F("lat", "Latitude"), F("lng", "Longitude")],
+  Article: [F("subtype", "Article type", "BlogPosting", "select", ["Article", "BlogPosting", "NewsArticle"]), F("headline", "Headline", "How to Calculate Your Break-Even ROAS"),
+    F("url", "Article URL", "https://www.alluramedia.com/blog/break-even-roas"), F("image", "Image URL"), F("author", "Author name", "Allura Media Team"), F("authorUrl", "Author URL"),
+    F("publisher", "Publisher name", "Allura Media"), F("publisherLogo", "Publisher logo URL"), F("datePublished", "Date published", new Date().toISOString().slice(0, 10), "date"), F("dateModified", "Date modified", "", "date")],
+  Product: [F("name", "Product name", "Growth Audit"), F("image", "Image URL"), F("description", "Description", "", "textarea"), F("sku", "SKU"), F("brand", "Brand", "Allura Media"),
+    F("price", "Price", "499"), F("currency", "Currency", "USD"), F("availability", "Availability", "InStock", "select", ["InStock", "OutOfStock", "PreOrder", "BackOrder", "Discontinued"]),
+    F("url", "Product URL"), F("rating", "Average rating (1–5)"), F("reviewCount", "Number of reviews")],
+  FAQPage: [F("faq", "Questions & answers", "", "qa")],
+  BreadcrumbList: [F("crumbs", "Breadcrumb trail (in order)", "", "pairs")],
+  Event: [F("name", "Event name", "Growth Marketing Workshop"), F("description", "Description", "", "textarea"), F("start", "Start", "", "datetime-local"), F("end", "End", "", "datetime-local"),
+    F("mode", "Attendance", "OfflineEventAttendanceMode", "select", ["OfflineEventAttendanceMode", "OnlineEventAttendanceMode", "MixedEventAttendanceMode"]),
+    F("status", "Status", "EventScheduled", "select", ["EventScheduled", "EventPostponed", "EventCancelled", "EventMovedOnline"]),
+    F("venue", "Venue name"), F("address", "Venue address"), F("onlineUrl", "Online URL (if online)"), F("image", "Image URL"), F("url", "Event page URL"),
+    F("price", "Ticket price"), F("currency", "Currency", "USD"), F("organizer", "Organizer", "Allura Media")]
+};
+const REPEAT_DEFAULTS = {
+  qa: [["What does Allura Media do?", "We run paid media, content, marketing automation, web and search for growing brands."], ["Do you offer free tools?", "Yes. Our calculators and generators are free and need no sign-up."]],
+  pairs: [["Home", "https://www.alluramedia.com/"], ["Tools", "https://www.alluramedia.com/tools.html"], ["Schema markup generator", "https://www.alluramedia.com/tools/schema-markup-generator.html"]]
+};
+
+function renderForm(type) {
+  $("form").innerHTML = `<div class="fields">${TYPES[type].map(f => {
+    if (f.kind === "qa" || f.kind === "pairs") return `<div class="wide repeater" data-kind="${f.kind}" id="rep"><span class="hint">${f.l}</span><div class="rows"></div><div class="btn-row"><button type="button" class="btn ghost small" id="add">+ Add ${f.kind === "qa" ? "question" : "level"}</button></div></div>`;
+    const id = "f_" + f.k, wide = ["textarea"].includes(f.kind) ? "wide" : "";
+    if (f.kind === "select") return `<label class="${wide}">${f.l}<select id="${id}">${f.opt.map(o => `<option ${o === f.d ? "selected" : ""}>${o}</option>`).join("")}</select></label>`;
+    if (f.kind === "textarea") return `<label class="${wide}">${f.l}<textarea id="${id}">${esc(f.d)}</textarea></label>`;
+    return `<label>${f.l}<input id="${id}" type="${f.kind}" value="${esc(f.d)}"></label>`;
+  }).join("")}</div>`;
+  const rep = $("rep");
+  if (rep) {
+    const kind = rep.dataset.kind;
+    const addRow = (a = "", b = "") => {
+      const row = document.createElement("div");
+      row.className = "row" + (kind === "qa" ? " qa" : "");
+      row.innerHTML = kind === "qa"
+        ? `<div class="pair"><input placeholder="Question" value="${esc(a)}"><textarea placeholder="Answer" rows="2">${esc(b)}</textarea></div><button type="button" class="btn ghost small" aria-label="Remove">✕</button>`
+        : `<input placeholder="Page name" value="${esc(a)}"><input placeholder="URL" value="${esc(b)}"><button type="button" class="btn ghost small" aria-label="Remove">✕</button>`;
+      row.querySelector("button").addEventListener("click", () => { row.remove(); build(); });
+      rep.querySelector(".rows").appendChild(row);
+    };
+    REPEAT_DEFAULTS[kind].forEach(([a, b]) => addRow(a, b));
+    $("add").addEventListener("click", () => { addRow(); build(); });
+  }
+  $("form").addEventListener("input", build);
+  $("form").addEventListener("change", build);
+  build();
+}
+
+const val = k => { const el = $("f_" + k); return el ? el.value.trim() : ""; };
+const lines = k => val(k).split(/\n+/).map(s => s.trim()).filter(Boolean);
+// drop empty strings, empty arrays and objects that only contain @type
+function clean(o) {
+  if (Array.isArray(o)) { const a = o.map(clean).filter(v => v !== undefined); return a.length ? a : undefined; }
+  if (o && typeof o === "object") {
+    const r = {}; Object.entries(o).forEach(([k, v]) => { const c = clean(v); if (c !== undefined) r[k] = c; });
+    const keys = Object.keys(r).filter(k => k !== "@type");
+    return keys.length ? r : undefined;
+  }
+  return o === "" || o === null || o === undefined ? undefined : o;
+}
+const rowsOf = () => [...document.querySelectorAll("#rep .row")].map(r => [...r.querySelectorAll("input,textarea")].map(i => i.value.trim()));
+
+function build() {
+  const type = $("type").value; let d;
+  if (type === "Organization") d = { "@type": "Organization", name: val("name"), url: val("url"), logo: val("logo"), description: val("description"), email: val("email"), telephone: val("telephone"), sameAs: lines("sameAs") };
+  if (type === "LocalBusiness") d = { "@type": val("subtype"), name: val("name"), url: val("url"), image: val("image"), telephone: val("telephone"), priceRange: val("priceRange"),
+    address: { "@type": "PostalAddress", streetAddress: val("street"), addressLocality: val("city"), addressRegion: val("region"), postalCode: val("postal"), addressCountry: val("country") },
+    geo: val("lat") && val("lng") ? { "@type": "GeoCoordinates", latitude: +val("lat"), longitude: +val("lng") } : undefined, openingHours: lines("hours") };
+  if (type === "Article") d = { "@type": val("subtype"), headline: val("headline"), mainEntityOfPage: val("url"), image: val("image"),
+    author: { "@type": "Person", name: val("author"), url: val("authorUrl") },
+    publisher: { "@type": "Organization", name: val("publisher"), logo: { "@type": "ImageObject", url: val("publisherLogo") } },
+    datePublished: val("datePublished"), dateModified: val("dateModified") || val("datePublished") };
+  if (type === "Product") d = { "@type": "Product", name: val("name"), image: val("image"), description: val("description"), sku: val("sku"), brand: { "@type": "Brand", name: val("brand") },
+    offers: { "@type": "Offer", url: val("url"), price: val("price"), priceCurrency: val("currency"), availability: val("availability") ? "https://schema.org/" + val("availability") : "" },
+    aggregateRating: val("rating") && val("reviewCount") ? { "@type": "AggregateRating", ratingValue: val("rating"), reviewCount: val("reviewCount") } : undefined };
+  if (type === "FAQPage") d = { "@type": "FAQPage", mainEntity: rowsOf().filter(([q, a]) => q && a).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  if (type === "BreadcrumbList") d = { "@type": "BreadcrumbList", itemListElement: rowsOf().filter(([n]) => n).map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: u })) };
+  if (type === "Event") {
+    const online = val("mode") === "OnlineEventAttendanceMode";
+    d = { "@type": "Event", name: val("name"), description: val("description"), startDate: val("start"), endDate: val("end"),
+      eventAttendanceMode: "https://schema.org/" + val("mode"), eventStatus: "https://schema.org/" + val("status"),
+      location: online ? { "@type": "VirtualLocation", url: val("onlineUrl") } : { "@type": "Place", name: val("venue"), address: val("address") },
+      image: val("image"), url: val("url"), organizer: { "@type": "Organization", name: val("organizer") },
+      offers: val("price") ? { "@type": "Offer", price: val("price"), priceCurrency: val("currency"), url: val("url") } : undefined };
+  }
+  const json = Object.assign({ "@context": "https://schema.org" }, clean(d) || { "@type": type });
+  $("out").textContent = `<script type="application/ld+json">\n${JSON.stringify(json, null, 2)}\n</` + `script>`;
+}
+$("type").addEventListener("change", e => renderForm(e.target.value));
+$("copy").addEventListener("click", e => copyText(e.target, $("out").textContent));
+renderForm("Organization");
+</script>
+<script src="../menu.js?v=10"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../site.js?v=10"></script>
+
+<script>
+gsap.utils.toArray(".tool-content section, .related, .tool-card").forEach(el =>
+  gsap.from(el, { y: 30, opacity: 0, duration: 1.2, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: el, start: "top 92%" } }));
+gsap.from(".tool-hero > *, .tool-app", { y: 30, opacity: 0, duration: 1.3, ease: "expo.out", stagger: .08, clearProps: "transform,opacity" });
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Python cache from the page generator
+__pycache__/
+*.pyc
+
+# local editor / Claude settings
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db

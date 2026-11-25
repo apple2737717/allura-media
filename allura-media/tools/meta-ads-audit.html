@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Meta Ads Audit: Find Wasted Spend | Allura Media</title>
+<meta name="description" content="Free Meta (Facebook &amp; Instagram) ads audit. Upload an Ads Manager CSV export to find wasted spend, high-CPA ads, ad fatigue and low CTR. Runs in your browser.">
+<link rel="canonical" href="https://www.alluramedia.com/tools/meta-ads-audit.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Allura Media">
+<meta property="og:title" content="Free Meta Ads Audit: Find Wasted Spend | Allura Media">
+<meta property="og:description" content="Free Meta (Facebook &amp; Instagram) ads audit. Upload an Ads Manager CSV export to find wasted spend, high-CPA ads, ad fatigue and low CTR. Runs in your browser.">
+<meta property="og:url" content="https://www.alluramedia.com/tools/meta-ads-audit.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Meta Ads Audit: Find Wasted Spend | Allura Media">
+<meta name="twitter:description" content="Free Meta (Facebook &amp; Instagram) ads audit. Upload an Ads Manager CSV export to find wasted spend, high-CPA ads, ad fatigue and low CTR. Runs in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=10">
+<link rel="stylesheet" href="../menu.css?v=10">
+<link rel="stylesheet" href="../tools/tool.css?v=10">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Meta ads audit",
+      "url": "https://www.alluramedia.com/tools/meta-ads-audit.html",
+      "description": "Free Meta (Facebook & Instagram) ads audit. Upload an Ads Manager CSV export to find wasted spend, high-CPA ads, ad fatigue and low CTR. Runs in your browser.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Allura Media",
+        "url": "https://www.alluramedia.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.alluramedia.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.alluramedia.com/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Meta ads audit",
+          "item": "https://www.alluramedia.com/tools/meta-ads-audit.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my data uploaded anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The file is read and analysed entirely in your browser. Nothing is sent to our servers or anyone else's."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export at campaign or ad set level?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The audit adapts to whatever level it finds, but ad-level exports pinpoint problems most precisely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My export is in another currency or language.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Currency symbols are ignored, so any currency works. Column names need to be in English. Switch Ads Manager to English before exporting if needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work for lead generation accounts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. 'Results' can be leads. Without a conversion value column the audit simply skips ROAS."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <span class="brand-slot" aria-hidden="true"></span>
+  <nav aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#works">Case studies</a>
+    <a href="../services.html" data-menu="services">Services</a>
+    <a class="active" href="../tools.html" data-menu="tools">Tools</a>
+    <a href="../blog.html">Blog</a>
+  </nav>
+  <a class="cta" href="../index.html#contact">Let's talk ↗</a>
+</header>
+<a class="site-logo" href="../index.html" aria-label="Allura Global home"><img class="on-light" src="../brand/allura-global-logo.png" alt="Allura Global" width="272" height="200"><img class="on-dark" src="../brand/allura-global-logo-light.png" alt="" width="272" height="200"></a>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../index.html">Home</a></li><li><a href="../tools.html">Tools</a></li><li aria-current="page">Meta ads audit</li>
+  </ol></nav>
+
+  <section class="tool-hero">
+    <div>
+      <p class="cat">Paid media tool</p>
+      <h1>Meta ads audit</h1>
+    </div>
+    <div>
+      <p class="lead">Upload an export from Meta Ads Manager and get a scored audit: where money is being wasted, which ads are tired, and what to fix first. Your file never leaves your browser.</p>
+      <ul class="facts"><li>Free</li><li>No sign-up</li><li>Runs in your browser</li></ul>
+    </div>
+  </section>
+
+  <section class="tool-app" id="tool" aria-label="Meta ads audit">
+    <h2 class="app-title">Meta ads audit</h2>
+<div class="cols">
+  <div>
+    <h3>1. Add your export</h3>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv">
+      <strong>Drop your Ads Manager CSV here</strong>
+      <span>or click to choose a file. Ad-level export works best.</span>
+    </label>
+    <div class="btn-row">
+      <button class="btn ghost small" type="button" id="sample">Try with sample data</button>
+      <button class="btn ghost small" type="button" id="sampleDl">Download sample CSV</button>
+    </div>
+    <p class="hint" style="margin-top:14px">In Ads Manager: open the <b>Ads</b> tab, choose a date range (30–90 days), then <b>Reports → Export table data → .csv</b>. Include Amount spent, Results, Impressions, Link clicks, Frequency and, for stores, Purchase conversion value.</p>
+  </div>
+  <div>
+    <h3>2. Your audit</h3>
+    <div id="report"><p class="hint">Your report will appear here.</p></div>
+  </div>
+</div>
+<div id="tableWrap"></div>
+  </section>
+
+  <article class="tool-content">
+  <section>
+    <h2>What this Meta ads audit checks</h2>
+<p>The audit reads an Ads Manager export and looks for the four patterns that waste the most money in Facebook and Instagram ad accounts:</p>
+<table>
+  <tr><th>Check</th><th>Rule</th><th>Why it matters</th></tr>
+  <tr><td><strong>Spend with no results</strong></td><td>Spent at least 1.5× the account's average cost per result with zero results</td><td>Pure waste. Usually the biggest and easiest saving.</td></tr>
+  <tr><td><strong>High cost per result</strong></td><td>CPA more than 2× the account average</td><td>Converts, but so expensively it drags the account down.</td></tr>
+  <tr><td><strong>Ad fatigue</strong></td><td>Frequency above 3.5</td><td>The same people see the ad again and again; costs tend to rise.</td></tr>
+  <tr><td><strong>Weak creative</strong></td><td>Link CTR below 0.7% (with 1,000+ impressions)</td><td>The ad isn't earning attention, so it's buying expensive clicks.</td></tr>
+</table>
+<p>These thresholds are practical rules of thumb, not Meta policy. Your own account history is always the best benchmark.</p>
+  </section>
+  <section>
+    <h2>How the score and wasted-spend estimate work</h2>
+<p>The score starts at 100 and loses points in proportion to how much of your budget is affected by each issue, weighted by how directly that issue wastes money. Zero-result spend weighs most; fatigue and CTR weigh least.</p>
+<div class="formula">Estimated wasted spend = spend on zero-result ads + (spend on high-CPA ads − results × account CPA)</div>
+<p>In other words: money that produced nothing, plus the premium paid over your normal cost per result.</p>
+  </section>
+  <section>
+    <h2>How to export your data from Ads Manager</h2>
+<ol>
+  <li>Open <strong>Meta Ads Manager</strong> and select the <strong>Ads</strong> tab (ad-level data gives the most useful audit).</li>
+  <li>Pick a date range of 30–90 days so results aren't just noise.</li>
+  <li>Make sure the columns include <strong>Amount spent, Results, Impressions, Link clicks, Frequency</strong>, plus <strong>Purchase conversion value</strong> for ecommerce.</li>
+  <li>Click <strong>Reports → Export table data</strong>, choose <strong>.csv</strong>, and drop the file above.</li>
+</ol>
+  </section>
+  <section>
+    <h2>What this audit can&#x27;t see</h2>
+<p>An export doesn't include your creative, audience overlap, pixel and Conversions API setup, or what happens after the click. Those need a hands-on review, and that's where our <a href="../services.html#paid-social">paid social team</a> comes in.</p>
+  </section>
+  <section>
+    <h2>Why we built it</h2>
+<p>The first hour of every Meta account review is the same: export, sort by spend, find the money that isn't working. Automating that first pass means anyone can find the obvious savings themselves, and our team can spend review time on strategy instead.</p>
+  </section>
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is my data uploaded anywhere?</summary><p>No. The file is read and analysed entirely in your browser. Nothing is sent to our servers or anyone else&#x27;s.</p></details>
+    <details><summary>Can I export at campaign or ad set level?</summary><p>Yes. The audit adapts to whatever level it finds, but ad-level exports pinpoint problems most precisely.</p></details>
+    <details><summary>My export is in another currency or language.</summary><p>Currency symbols are ignored, so any currency works. Column names need to be in English. Switch Ads Manager to English before exporting if needed.</p></details>
+    <details><summary>Does this work for lead generation accounts?</summary><p>Yes. &#x27;Results&#x27; can be leads. Without a conversion value column the audit simply skips ROAS.</p></details>
+  </section>
+  </article>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <ul class="tool-cards">
+<li class="tool-card" data-cat="Paid media"><a href="ctr-cpc-calculator.html"><small>Paid media</small><strong>CTR &amp; CPC calculator</strong><span>Turn impressions, clicks, spend and conversions into CTR, CPC, CPM, conversion rate and CPA.</span><em>Open tool →</em></a></li>
+<li class="tool-card" data-cat="Paid media"><a href="roas-calculator.html"><small>Paid media</small><strong>ROAS calculator</strong><span>Return on ad spend, your break-even ROAS and profit after ads, from three numbers.</span><em>Open tool →</em></a></li>
+<li class="tool-card" data-cat="Measurement"><a href="mer-calculator.html"><small>Measurement</small><strong>MER calculator</strong><span>Measure blended marketing efficiency across every channel and set a MER target from your margins.</span><em>Open tool →</em></a></li>
+    </ul>
+  </section>
+
+  <section class="cta-band">
+    <h2><span class="mask"><span>Want us to run</span></span><span class="mask"><span>the numbers for you?</span></span></h2>
+    <a class="button" href="../index.html#contact">Let's talk ↗</a>
+  </section>
+</main>
+
+<footer>
+  <div class="row"><span>hello@alluramedia.com</span><span>Instagram · LinkedIn · YouTube</span><span>© Allura Media</span></div>
+  <div class="logo" aria-label="Allura Media" data-split></div>
+</footer>
+
+<script src="tool-common.js?v=10"></script>
+<script>
+// ---- CSV parsing (handles quotes, commas/semicolons/tabs) ----
+function parseCSV(text) {
+  text = text.replace(/^﻿/, "");
+  const first = text.split(/\r?\n/)[0];
+  const delim = [",", ";", "\t"].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === delim) { row.push(cur); cur = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+    else cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+const toNum = s => { const v = parseFloat(String(s ?? "").replace(/[^0-9.\-]/g, "")); return Number.isFinite(v) ? v : 0; };
+const find = (head, patterns) => { for (const p of patterns) { const i = head.findIndex(h => p.test(h.trim())); if (i > -1) return i; } return -1; };
+
+function analyse(rows) {
+  const head = rows[0], body = rows.slice(1);
+  const col = {
+    ad: find(head, [/^ad name$/i]), adset: find(head, [/^ad set name$/i]), camp: find(head, [/^campaign name$/i]),
+    spend: find(head, [/amount spent/i, /^spend/i, /^cost$/i]),
+    results: find(head, [/^results$/i, /^purchases$/i, /^website purchases$/i, /^leads$/i, /^conversions$/i]),
+    value: find(head, [/purchases? conversion value/i, /conversion value/i, /results value/i]),
+    imp: find(head, [/^impressions$/i]), clicks: find(head, [/^link clicks$/i, /^clicks/i]),
+    ctr: find(head, [/ctr \(link/i, /^ctr/i]), freq: find(head, [/^frequency$/i])
+  };
+  if (col.spend < 0) throw new Error("Couldn't find an 'Amount spent' column. Export from Ads Manager with Amount spent included.");
+  const nameCol = col.ad > -1 ? col.ad : col.adset > -1 ? col.adset : col.camp;
+  const level = col.ad > -1 ? "ad" : col.adset > -1 ? "ad set" : "campaign";
+  const ads = body.map(r => {
+    const imp = toNum(r[col.imp]), clicks = toNum(r[col.clicks]);
+    const a = { name: (r[nameCol] || "Unnamed").trim(), spend: toNum(r[col.spend]), results: col.results > -1 ? toNum(r[col.results]) : NaN,
+      value: col.value > -1 ? toNum(r[col.value]) : NaN, imp, clicks, freq: col.freq > -1 ? toNum(r[col.freq]) : NaN };
+    a.ctr = col.ctr > -1 ? toNum(r[col.ctr]) : imp > 0 ? clicks / imp * 100 : NaN;
+    a.cpa = a.results > 0 ? a.spend / a.results : NaN;
+    a.flags = [];
+    return a;
+  }).filter(a => a.spend > 0 && !/^total/i.test(a.name));
+  if (!ads.length) throw new Error("No rows with spend found in this file.");
+
+  const sum = k => ads.reduce((s, a) => s + (Number.isFinite(a[k]) ? a[k] : 0), 0);
+  const T = { spend: sum("spend"), results: sum("results"), value: sum("value"), imp: sum("imp"), clicks: sum("clicks") };
+  T.cpa = T.results > 0 ? T.spend / T.results : NaN;
+  T.roas = col.value > -1 && T.spend > 0 ? T.value / T.spend : NaN;
+  const hasResults = col.results > -1;
+
+  // 1) spend with no results, 2) CPA far above account average, 3) fatigue, 4) weak CTR
+  const zeroFloor = Number.isFinite(T.cpa) ? T.cpa * 1.5 : 50;
+  const zero = hasResults ? ads.filter(a => a.results === 0 && a.spend >= zeroFloor) : [];
+  zero.forEach(a => a.flags.push(["No results", ""]));
+  const highCpa = ads.filter(a => a.results > 0 && Number.isFinite(T.cpa) && a.cpa > T.cpa * 2);
+  highCpa.forEach(a => { a.excess = a.spend - a.results * T.cpa; a.flags.push(["High CPA", ""]); });
+  const fatigued = ads.filter(a => a.freq > 3.5);
+  fatigued.forEach(a => a.flags.push(["Frequency " + a.freq.toFixed(1), "warn"]));
+  const lowCtr = ads.filter(a => a.imp >= 1000 && Number.isFinite(a.ctr) && a.ctr < 0.7);
+  lowCtr.forEach(a => a.flags.push(["Low CTR", "warn"]));
+
+  const spendOf = list => list.reduce((s, a) => s + a.spend, 0);
+  const wasteZero = spendOf(zero), wasteCpa = highCpa.reduce((s, a) => s + a.excess, 0);
+  const share = x => T.spend > 0 ? x / T.spend : 0;
+  let score = 100;
+  score -= Math.min(35, share(wasteZero) * 100 * 0.9);
+  score -= Math.min(25, share(wasteCpa) * 100 * 0.7);
+  score -= Math.min(15, share(spendOf(fatigued)) * 100 * 0.3);
+  score -= Math.min(15, share(spendOf(lowCtr)) * 100 * 0.3);
+  if (col.value < 0) score -= 5;
+  if (!hasResults) score -= 10;
+  score = Math.max(0, Math.round(score));
+
+  const fixes = [], healthy = [];
+  const names = list => list.sort((a, b) => b.spend - a.spend).slice(0, 5).map(a => `${esc(a.name)} (${money(a.spend)})`).join(", ");
+  if (zero.length) fixes.push([wasteZero, `<b>${money(wasteZero)} spent on ${zero.length} ${level}${zero.length > 1 ? "s" : ""} with zero results.</b><p>Each spent at least 1.5× your average cost per result without converting. Pause them or move budget to proven winners.</p><div class="items">${names(zero)}</div>`]);
+  if (highCpa.length) fixes.push([wasteCpa, `<b>${money(wasteCpa)} of excess cost on ${highCpa.length} high-CPA ${level}${highCpa.length > 1 ? "s" : ""}.</b><p>These convert at more than twice your account average of ${money(T.cpa)}. Cut bids, refresh creative or tighten audiences.</p><div class="items">${names(highCpa)}</div>`]);
+  if (fatigued.length) fixes.push([spendOf(fatigued) * .2, `<b>${fatigued.length} ${level}${fatigued.length > 1 ? "s show" : " shows"} signs of ad fatigue (frequency above 3.5).</b><p>The same people are seeing them repeatedly, which usually pushes costs up. Rotate in new creative or widen the audience.</p><div class="items">${names(fatigued)}</div>`]);
+  if (lowCtr.length) fixes.push([spendOf(lowCtr) * .1, `<b>${lowCtr.length} ${level}${lowCtr.length > 1 ? "s have" : " has"} a link CTR below 0.7%.</b><p>The creative isn't earning the click. Test a new hook in the first second, a clearer offer, or a different format.</p><div class="items">${names(lowCtr)}</div>`]);
+  if (col.value < 0) fixes.push([0, `<b>No conversion value column.</b><p>Add "Purchase conversion value" to your export so the audit can measure ROAS, not just cost per result.</p>`]);
+  if (!hasResults) fixes.push([0, `<b>No Results column.</b><p>Add Results (or Purchases / Leads) to your export so the audit can judge efficiency.</p>`]);
+  if (!zero.length && hasResults) healthy.push("No meaningful spend on ads with zero results.");
+  if (!highCpa.length && Number.isFinite(T.cpa)) healthy.push(`No ${level}s with a CPA above twice the account average.`);
+  if (!fatigued.length && col.freq > -1) healthy.push("Frequency is under control across the account.");
+  if (!lowCtr.length && (col.ctr > -1 || col.clicks > -1)) healthy.push("Click-through rates look healthy.");
+  const topShare = (() => { const s = [...ads].sort((a, b) => (b.results || 0) - (a.results || 0)); const n = Math.max(1, Math.round(ads.length * .2)); const top = s.slice(0, n).reduce((x, a) => x + (a.results || 0), 0); return T.results > 0 ? [n, top / T.results] : null; })();
+  if (topShare && topShare[1] >= .6) healthy.push(`Clear winners: your top ${topShare[0]} ${level}${topShare[0] > 1 ? "s" : ""} drive ${Math.round(topShare[1] * 100)}% of results. Make sure they get enough budget.`);
+
+  fixes.sort((a, b) => b[0] - a[0]);
+  return { ads, T, level, score, fixes: fixes.map(f => f[1]), healthy, waste: wasteZero + wasteCpa, hasValue: col.value > -1 };
+}
+
+function render(r) {
+  const color = r.score >= 75 ? "#1f9d55" : r.score >= 50 ? "#d68a00" : "#d64545";
+  $("report").innerHTML = `
+    <div class="score"><div class="ring" style="--p:${r.score};--c:${color}">${r.score}</div>
+      <p><b>Account health score</b><br>${r.ads.length} ${r.level}s analysed. Estimated wasted spend: <b>${money(r.waste)}</b> (${pct(r.T.spend ? r.waste / r.T.spend * 100 : 0)} of budget).</p></div>
+    <div class="results">
+      <div class="stat"><small>Spend</small><strong>${money(r.T.spend)}</strong></div>
+      <div class="stat"><small>Results</small><strong>${count(r.T.results)}</strong></div>
+      <div class="stat"><small>Cost per result</small><strong>${money(r.T.cpa)}</strong></div>
+      ${r.hasValue ? `<div class="stat"><small>ROAS</small><strong>${times(r.T.roas)}</strong></div>` : ""}
+    </div>
+    <div class="report-group"><h3>What to fix first</h3><ul class="checks">${r.fixes.length ? r.fixes.map(f => `<li class="check bad">${f}</li>`).join("") : `<li class="check good"><b>Nothing urgent.</b><p>No major waste patterns found in this export.</p></li>`}</ul></div>
+    ${r.healthy.length ? `<div class="report-group"><h3>What looks healthy</h3><ul class="checks">${r.healthy.map(h => `<li class="check good">${h}</li>`).join("")}</ul></div>` : ""}`;
+  const rows = [...r.ads].sort((a, b) => b.spend - a.spend);
+  $("tableWrap").innerHTML = `<h3 style="margin-top:32px">All ${r.level}s by spend</h3><div class="table-wrap"><table class="data"><thead><tr>
+    <th>${r.level[0].toUpperCase() + r.level.slice(1)}</th><th>Spend</th><th>Results</th><th>Cost / result</th><th>CTR</th><th>Frequency</th>${r.hasValue ? "<th>ROAS</th>" : ""}</tr></thead><tbody>
+    ${rows.map(a => `<tr><td>${esc(a.name)}<br>${a.flags.map(([f, k]) => `<span class="flag ${k}">${f}</span>`).join("")}</td><td>${money(a.spend)}</td><td>${Number.isFinite(a.results) ? count(a.results) : "–"}</td><td>${money(a.cpa)}</td><td>${pct(a.ctr)}</td><td>${Number.isFinite(a.freq) ? a.freq.toFixed(2) : "–"}</td>${r.hasValue ? `<td>${times(a.spend ? a.value / a.spend : NaN)}</td>` : ""}</tr>`).join("")}
+    </tbody></table></div>`;
+}
+
+function run(text) {
+  try { render(analyse(parseCSV(text))); }
+  catch (e) { $("report").innerHTML = `<p class="verdict bad">${esc(e.message)}</p>`; $("tableWrap").innerHTML = ""; }
+}
+
+const SAMPLE = `Campaign name,Ad set name,Ad name,Amount spent (USD),Results,Purchases conversion value,Impressions,Link clicks,Frequency
+Prospecting,Broad 25-54,UGC video - unboxing,2140.55,48,6720.00,152300,2290,1.9
+Prospecting,Broad 25-54,Static - 20% off,1310.20,9,1080.00,118400,610,2.4
+Prospecting,Lookalike 1%,Carousel - bestsellers,1685.00,31,4030.00,97800,1480,2.1
+Prospecting,Lookalike 1%,Founder story video,980.40,0,0,64200,395,1.7
+Prospecting,Interests - fitness,Static - lifestyle,742.10,0,0,88100,402,2.8
+Retargeting,Site visitors 30d,DPA - viewed products,1120.75,42,5460.00,40100,890,4.6
+Retargeting,Site visitors 30d,Testimonial video,455.30,6,690.00,25300,190,5.2
+Retargeting,Add to cart 14d,Static - free shipping,690.00,22,2640.00,15800,470,3.1
+Prospecting,Broad 25-54,Static - product on white,512.90,3,330.00,71200,240,2.2
+Prospecting,Lookalike 1%,UGC video - review,1460.00,37,4810.00,90500,1620,1.8`;
+
+const fileInput = $("file"), drop = $("drop");
+fileInput.addEventListener("change", () => { const f = fileInput.files[0]; if (f) f.text().then(run); });
+["dragenter", "dragover"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add("drag"); }));
+["dragleave", "drop"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove("drag"); }));
+drop.addEventListener("drop", ev => { const f = ev.dataTransfer.files[0]; if (f) f.text().then(run); });
+$("sample").addEventListener("click", () => run(SAMPLE));
+$("sampleDl").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([SAMPLE], { type: "text/csv" }));
+  a.download = "sample-meta-ads-export.csv"; a.click(); URL.revokeObjectURL(a.href);
+});
+</script>
+<script src="../menu.js?v=10"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../site.js?v=10"></script>
+
+<script>
+gsap.utils.toArray(".tool-content section, .related, .tool-card").forEach(el =>
+  gsap.from(el, { y: 30, opacity: 0, duration: 1.2, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: el, start: "top 92%" } }));
+gsap.from(".tool-hero > *, .tool-app", { y: 30, opacity: 0, duration: 1.3, ease: "expo.out", stagger: .08, clearProps: "transform,opacity" });
+</script>
+</body>
+</html>
