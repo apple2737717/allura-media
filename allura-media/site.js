@@ -59,11 +59,8 @@ Promise.all([loaded, document.fonts.ready]).then(() => setTimeout(() => {
 }, 150));
 
 // ---- reveals ----
-gsap.from(".page-hero .mask > span", { yPercent: 110, duration: 1.8, ease: "expo.out", stagger: .1, delay: .1 });
+gsap.from(".page-hero .mask > span", { yPercent: 130, duration: 1.8, ease: "expo.out", stagger: .1, delay: .1 });
 gsap.from(".page-hero .sub > *", { opacity: 0, y: 20, duration: 1.2, ease: "expo.out", stagger: .08, delay: .5, clearProps: "opacity,transform" });
 gsap.utils.toArray(".cta-band h2 .mask > span").forEach(s =>
-  gsap.from(s, { yPercent: 110, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: s, start: "top 90%" } }));
-gsap.fromTo("footer .letter", { yPercent: -110 }, {
-  yPercent: 0, duration: 2.3, ease: "expo.out", stagger: { amount: .3, from: "end" },
-  scrollTrigger: { trigger: "footer .logo", start: "top 95%" }
-});
+  gsap.from(s, { yPercent: 130, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: s, start: "top 90%" } }));
+

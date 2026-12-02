@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Allura Media</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/icon/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/icon/apple-touch-icon.png">
+<meta name="theme-color" content="#171717">
 <link rel="stylesheet" href="menu.css?v=10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #000;
+    --bg: #171717;
     --fg: #fff;
     --muted: rgba(255,255,255,.55);
     --light-bg: #f2f0ec;
     --light-fg: #0b0b0b;
     --accent: #c9a7ff;
-    --gutter: clamp(16px, 2.2vw, 32px);
+    --edge: clamp(20px, 3.6vw, 56px);   /* navbar/logo distance from the window edge */
+  --gutter: max(var(--edge), calc((100vw - 1440px) / 2));   /* page content: same as --edge, but never wider than a centred 1440px column */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html.lenis, html.lenis body { height: auto; }
@@ -51,7 +56,7 @@
   /* ---------- Contact ---------- */
   .contact { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 120px); align-items: start; }
   .contact h2 { font-size: clamp(56px, 10vw, 180px); font-weight: 400; letter-spacing: -.05em; line-height: .88; }
-  .contact h2 .mask { display: block; overflow: hidden; padding-bottom: .06em; }
+  .contact h2 .mask { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.1em; }
   .contact h2 .mask > span { display: block; }
   .contact .lead { margin-top: 28px; max-width: 36ch; font-size: 17px; line-height: 1.4; color: var(--muted); }
   .contact .mail { display: inline-block; margin-top: 28px; font-size: clamp(20px, 2vw, 30px); letter-spacing: -.02em; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 4px; }
@@ -71,7 +76,7 @@
     display: inline-block; padding: 9px 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
     font-size: 14px; color: var(--fg); cursor: pointer; transition: background .3s, color .3s, border-color .3s;
   }
-  .chips input:checked + span { background: #fff; color: #000; border-color: #fff; }
+  .chips input:checked + span { background: #f2884b; color: #000; border-color: #f2884b; }
   .chips input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
   .contact button[type="submit"] {
     justify-self: start; font: inherit; font-size: 16px; cursor: pointer;
@@ -84,19 +89,24 @@
   /* ---------- Hero ---------- */
   /* Classic headline hero: copy left-aligned on the dark side of the photo, the street scene left visible on
      the right, and the five services as a slim index along the bottom edge. */
-  .hero {
-    position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh;
-    background: #000 url("media/hero-street.webp") 70% 40% / cover no-repeat;
+  .hero { position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; background: #171717; }
+  /* Slideshow: one photo per service (Allura Global photography). The active slide fades in while it eases
+     out of a slight zoom; the scrim (::before) sits on top, the copy above that. */
+  .hero-slides { position: absolute; inset: 0; z-index: 0; }
+  .hero-slide {
+    position: absolute; inset: 0; background: center / cover no-repeat;
+    opacity: 0; transform: scale(1.08); transition: opacity 1.4s ease, transform 7s cubic-bezier(.19, 1, .22, 1);
   }
+  .hero-slide.is-active { opacity: 1; transform: scale(1); }
   .hero::before {
-    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background:
       linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.78) 34%, rgba(0,0,0,.35) 68%, rgba(0,0,0,.2) 100%),
       linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 60%, rgba(0,0,0,.85) 100%);
   }
   .hero-inner {
-    position: relative; z-index: 1; min-height: 100vh; min-height: 100svh;
-    padding: calc(70px + clamp(48px, 10vh, 120px)) var(--gutter) 96px;   /* navbar above, scroll pill below */
+    position: relative; z-index: 2; min-height: 100vh; min-height: 100svh;
+    padding: calc(70px + clamp(80px, 12vh, 140px)) var(--gutter) 96px;   /* same start position as the other pages' heroes */
     display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
     visibility: hidden;
   }
@@ -105,12 +115,21 @@
     display: flex; align-items: center; gap: 14px;
     font-size: 13px; text-transform: uppercase; letter-spacing: .16em; color: rgba(255,255,255,.75);
   }
-  .hero-eyebrow::before { content: ""; width: 36px; height: 1px; background: rgba(255,255,255,.6); }
+  .hero-eyebrow::before { content: ""; width: 36px; height: 1px; background: #f2884b; }
+  /* section label used across the page: same line + small caps as the hero eyebrow */
+  .sec-label { display: flex; align-items: center; gap: 14px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .14em; color: rgba(255,255,255,.62); }
+  .sec-label::before { content: ""; width: 28px; height: 1px; background: #f2884b; flex: none; }
   .hero h1 {
     margin-top: clamp(18px, 3vh, 28px);
-    font-size: clamp(42px, 5.6vw, 96px); font-weight: 400; line-height: 1.02; letter-spacing: -.035em;
+    font-size: clamp(44px, 6vw, 104px); font-weight: 400; line-height: 1; letter-spacing: -.04em;
   }
-  .hero-sub { margin-top: clamp(18px, 3vh, 26px); max-width: 40ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; color: rgba(255,255,255,.8); }
+  /* the key phrase in the headline picks up the orange from the Allura Media logo */
+  .hero h1 em { font-style: normal; color: #f2884b; }
+  @media (max-width: 720px) { .hero-inner { padding-top: calc(70px + 72px); } }   /* phones: same start as the other pages */
+  /* headline + subheading share one reserved height (the tallest slide); the text starts at the top of it,
+     so the headline always sits in the same place, the subheading follows it directly and the buttons never move */
+  .hero-text { display: flex; flex-direction: column; justify-content: flex-start; }
+  .hero-sub { margin-top: clamp(18px, 3vh, 28px); max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: rgba(255,255,255,.8); }
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(26px, 4.5vh, 40px); }
   .btn-ghost {
     display: inline-flex; align-items: center; padding: 16px 28px; border-radius: 999px; font-size: 16px;
@@ -126,8 +145,25 @@
     transition: background .4s;
   }
   .hero-strip li:first-child a { padding-left: 0; }
-  .hero-strip .n { font-size: 12.5px; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
-  .hero-strip strong { font-weight: 400; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.3; letter-spacing: -.01em; }
+  .hero-strip .n { font-size: 12.5px; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; transition: color .4s; }
+  .hero-strip strong {
+    font-weight: 400; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.3; letter-spacing: -.01em;
+    color: rgba(255,255,255,.55); transform-origin: left bottom;
+    max-width: 84%;   /* wraps at 1/1.18 of the column, so the enlarged active item still fits its column */
+    transition: color .4s, transform .6s cubic-bezier(.19, 1, .22, 1);
+  }
+  /* the service on screen: white, larger, with a bar along its top edge that fills while its slide shows */
+  .hero-strip li { position: relative; }
+  .hero-strip li::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #fff;
+    transform: scaleX(0); transform-origin: left;
+  }
+  .hero-strip li:not(:first-child)::before { left: 18px; }
+  .hero-strip li.is-active::before { animation: hero-progress var(--slide-ms, 6000ms) linear forwards; }
+  .hero-strip li.is-active.is-paused::before { animation-play-state: paused; }
+  .hero-strip li.is-active .n { color: #fff; }
+  .hero-strip li.is-active strong { color: #fff; transform: scale(1.18); }
+  @keyframes hero-progress { to { transform: scaleX(1); } }
   .hero-strip strong::after { content: " →"; opacity: 0; transition: opacity .3s; }
   @media (hover: hover) and (pointer: fine) {
     .hero-strip a:hover strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.5); }
@@ -140,6 +176,8 @@
     .hero-strip li + li { border-left: 0; }
     .hero-strip li { border-bottom: 1px solid rgba(255,255,255,.14); }
     .hero-strip a, .hero-strip li:first-child a { padding: 14px 12px 14px 0; }
+    .hero-strip li:not(:first-child)::before { left: 0; }
+    .hero-strip li.is-active strong { transform: scale(1.1); }
   }
   .btn-primary {
     display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; font-size: 16px;
@@ -214,20 +252,22 @@
   /* ---------- Quote ---------- */
   .quote { padding: clamp(90px, 16vh, 200px) var(--gutter); background: var(--light-bg); color: var(--light-fg); }
   .quote figure { max-width: 1100px; margin: 0 auto; }
-  .quote-eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .55; margin-bottom: 28px; }
+  .quote .sec-label { color: rgba(0,0,0,.55); margin-bottom: 28px; }
+  .quote blockquote { position: relative; }
+  .quote blockquote::before {
+    content: "“"; display: block; font-size: 2em; line-height: .8; height: .45em; color: #e05a17;
+  }
+  .quote .avatar { background: #e05a17 !important; }
   .quote blockquote { font-size: clamp(30px, 4.2vw, 68px); line-height: 1.08; letter-spacing: -.035em; }
   .quote blockquote .w { opacity: var(--o, 1); transition: opacity .15s linear; }
   .quote figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: clamp(32px, 5vh, 56px); font-size: 15px; }
-  .quote .avatar { width: 52px; height: 52px; border-radius: 50%; background: #0b0b0b; color: #fff; display: grid; place-items: center; font-size: 16px; letter-spacing: .02em; }
+  .quote .avatar { width: 52px; height: 52px; border-radius: 50%; background: #272727; color: #fff; display: grid; place-items: center; font-size: 16px; letter-spacing: .02em; }
   .quote figcaption strong { display: block; font-weight: 500; }
   .quote figcaption small { display: block; font-size: 14px; opacity: .6; margin-top: 2px; }
   .quote figcaption a { margin-left: auto; text-decoration: underline; text-underline-offset: 4px; }
 
   /* ---------- Content sections ---------- */
   section.pad { padding: clamp(80px, 14vh, 180px) var(--gutter); }
-  .tagline { font-size: clamp(30px, 4.6vw, 76px); line-height: 1.02; letter-spacing: -.035em; max-width: 18ch; margin: 0 auto; text-align: center; }
-  .tagline .wmask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
-  .tagline .wmask > span { display: inline-block; }
 
   .light { background: var(--light-bg); color: var(--light-fg); }
   .eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .6; margin-bottom: 24px; }
@@ -274,7 +314,7 @@
        10px apart, 3px corners, snapping card by card; client name centred 35px from the bottom
      - 1024px and up: heading 20px/300 with 40px margins; 12-column grid, 20px gutters and rows, first card
        full width (136:87.3), the next two half width (67:87) */
-  section.works-section { background: #000; color: #fff; }
+  section.works-section { background: #171717; color: #fff; }
   @media (max-width: 1023px) {
     section.works-section { padding: 72px 0 75px; }
     .works-section .works-heading {
@@ -289,13 +329,13 @@
     }
     .works::-webkit-scrollbar { display: none; }
     .works .item, .works .item:first-child {
-      flex: 0 0 270px; aspect-ratio: 17.6 / 22.59; grid-column: auto;
+      flex: 1 0 270px; aspect-ratio: 17.6 / 22.59; grid-column: auto;   /* 270px minimum; when all three fit, they grow to fill the row instead of leaving a gap */
       border-radius: 3px; scroll-snap-align: start;
     }
     .works .client { bottom: 35px; font-size: 15px; font-weight: 500; letter-spacing: .02em; }
   }
   @media (min-width: 1024px) {
-    section.works-section { padding: 120px 40px; }
+    section.works-section { padding: 120px max(40px, var(--gutter)); }
     .works-section .works-heading { font-size: 20px; font-weight: 300; letter-spacing: -.02em; line-height: 24px; margin-bottom: 30px; }
     .works-section .works-heading a { font-size: 20px; font-weight: 300; text-decoration: none; }
     .works { column-gap: 20px; row-gap: 20px; }
@@ -304,8 +344,11 @@
   /* ---------- Services ---------- */
   .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gutter); margin-bottom: clamp(48px, 9vh, 120px); flex-wrap: wrap; }
   .services-head h2 { font-size: clamp(44px, 7vw, 120px); font-weight: 400; letter-spacing: -.045em; line-height: .9; }
-  .services-head h2 .mask { display: block; overflow: hidden; padding-bottom: .06em; }
+  .services-head h2 .mask { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.1em; }
   .services-head h2 .mask > span { display: block; }
+  .services-head .sec-label { margin-bottom: 18px; }
+  .services-all { font-size: 15px; padding-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,.35); transition: border-color .3s; }
+  .services-all:hover { border-color: #fff; }
 
   /* grouped index: one row per service group (number · title + summary · service tags) */
   .svc-index { list-style: none; }
@@ -327,7 +370,7 @@
   .svc-group h3 { font-size: clamp(26px, 3vw, 46px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
   .svc-group h3 a { display: inline-flex; gap: .3em; align-items: baseline; transition: transform .6s cubic-bezier(.19, 1, .22, 1); }
   .svc-group h3 .go { font-size: .5em; opacity: 0; transform: translate(-6px, 4px); transition: opacity .3s, transform .6s cubic-bezier(.19, 1, .22, 1); }
-  .svc-group .summary { margin-top: 12px; max-width: 38ch; font-size: 15px; line-height: 1.45; color: var(--muted); }
+  .svc-group .summary { margin-top: 12px; max-width: 40ch; font-size: 16px; line-height: 1.5; color: var(--muted); }
   .svc-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding-top: .35em; }
   .svc-tags a {
     display: inline-block; padding: 8px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
@@ -346,42 +389,63 @@
 
 
   /* ---------- Partners bar ---------- */
-  /* Warm stone section with clean white cards; partners are shown, not linked. */
+  /* Light section with white cards, so the clients' full-colour logos show; clients are shown, not linked. */
   .partners {
     padding: clamp(64px, 11vh, 128px) 0; overflow: hidden;
-    background: #f4f2ee; color: #141414;
-    border-top: 1px solid #e6e1d8; border-bottom: 1px solid #e6e1d8;
+    background: var(--light-bg); color: var(--light-fg);
   }
+  .partners .sec-label { color: rgba(11,11,11,.6); }
   .partners-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px var(--gutter); padding: 0 var(--gutter); margin-bottom: clamp(28px, 4.5vh, 44px); flex-wrap: wrap; }
-  .partners-kicker { display: block; font-size: 12.5px; text-transform: uppercase; letter-spacing: .12em; color: #6f6a62; margin-bottom: 12px; }
+  .partners-kicker { margin-bottom: 14px; }
   .partners-head h2 { font-size: clamp(30px, 3.6vw, 56px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
-  .partners-head p { max-width: 36ch; font-size: 15px; line-height: 1.45; color: #6f6a62; }
+  .partners-head p { max-width: 36ch; font-size: 15px; line-height: 1.45; color: rgba(11,11,11,.62); }
   /* the strip fades out at both edges instead of being cut off */
   .partners-viewport {
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
             mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
   }
   .partners-track { display: flex; gap: 14px; list-style: none; width: max-content; will-change: transform; padding: 6px 0 14px; }
+  /* every card is the same size with just the client's logo, centred; full-colour logos for the light
+     section (partners/logos-light/, made from partners/src/; the white versions for dark cards are in partners/logos/) */
   .partner {
-    display: flex; align-items: center; gap: 16px; min-width: 290px; padding: 14px 24px 14px 14px;
-    background: #fff; border: 1px solid #e6e1d8; border-radius: 18px; color: #141414;
+    display: flex; align-items: center; justify-content: center; width: 220px; height: 96px; padding: 0 26px;
+    background: #fff; border: 1px solid rgba(11,11,11,.07); border-radius: 18px;
   }
-  /* logo sits straight on the card: no tile, frame or background behind it */
-  .partner .logo-tile {
-    width: 60px; height: 60px; flex: none; position: relative;
-    display: grid; place-items: center; overflow: hidden;
-  }
-  .partner img { width: 86%; height: 86%; object-fit: contain; }
-  /* Wide wordmarks: scale the image and offset it so only the brand mark sits in the tile.
-     --w = image width / crop size, --l / --t = crop offset, all as % of the tile. */
-  .partner .logo-tile.crop { position: relative; }
-  .partner .logo-tile.crop img { position: absolute; max-width: none; height: auto; width: var(--w); left: var(--l); top: var(--t); }
-  .partner .name { font-size: clamp(17px, 1.4vw, 20px); letter-spacing: -.015em; white-space: nowrap; }
-  .partner .cat { display: block; font-size: 13px; color: #7a756d; letter-spacing: 0; margin-top: 3px; }
+  .partner img { display: block; max-width: 100%; max-height: 52px; width: auto; height: auto; }
 
   footer { padding: var(--gutter); padding-top: 18vh; overflow: hidden; }
   footer .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4vh; flex-wrap: wrap; gap: 12px; }
   footer .logo { margin-top: 0; }
+  /* case studies heading: same label + title format as "Trusted by / Our clients" */
+  .works-section .works-heading {
+    flex-wrap: wrap; gap: 16px var(--gutter); margin-bottom: clamp(28px, 4.5vh, 44px);
+    font-size: inherit; font-weight: 400; letter-spacing: normal; line-height: 1;
+  }
+  .works-heading .works-kicker { margin-bottom: 14px; }
+  .works-heading h2 { font-size: clamp(30px, 3.6vw, 56px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
+  .works-section .works-heading a.services-all { font-size: 15px; font-weight: 400; }
+  /* line the heading up with the other section headings (the cards keep their own wider sizing) */
+  @media (min-width: 1024px) { .works-section .works-heading { padding-inline: 0; } }
+  @media (max-width: 1023px) { .works-section .works-heading { padding-inline: var(--gutter); } }
+  /* ---------- Alternating sections ----------
+     hero (dark) · clients (light) · case studies (dark) · services (light) · quote (dark) · contact (light) · footer (dark) */
+  .quote { background: #171717; color: #fff; }
+  .quote .sec-label { color: rgba(255,255,255,.62); }
+  /* services on light */
+  .tone-light .services-all { border-bottom-color: rgba(11,11,11,.35); }
+  .tone-light .services-all:hover { border-color: #0b0b0b; }
+  .tone-light .svc-group::before { background: rgba(11,11,11,.16); }
+  .tone-light .svc-index .svc-group:last-child { border-bottom-color: rgba(11,11,11,.16); }
+  .tone-light .svc-group::after { background: rgba(11,11,11,.04); }
+  .tone-light .svc-tags a { border-color: rgba(11,11,11,.22); }
+  @media (hover: hover) and (pointer: fine) { .tone-light .svc-tags a:hover { background: #272727; color: #fff; border-color: #0b0b0b; } }
+  /* contact form on light */
+  .tone-light .contact .mail { border-bottom-color: rgba(11,11,11,.35); }
+  .tone-light .contact input, .tone-light .contact textarea { border-bottom-color: rgba(11,11,11,.25); }
+  .tone-light .contact input:focus, .tone-light .contact textarea:focus { border-color: #0b0b0b; }
+  .tone-light .chips span { border-color: rgba(11,11,11,.28); }
+  .tone-light .chips input:focus-visible + span { outline-color: #0b0b0b; }
+  .tone-light .contact button[type="submit"] { background: #272727; color: #fff; }
 </style>
 </head>
 <body>
@@ -391,14 +455,14 @@
   <span class="brand-slot" aria-hidden="true"></span>
   <nav>
     <a class="active" href="#hero" data-scroll>Home</a>
-    <a href="#works" data-scroll>Case studies</a>
+    <a href="case-studies.html">Case studies</a>
     <a href="services.html" data-menu="services">Services</a>
     <a href="tools.html" data-menu="tools">Tools</a>
     <a href="blog.html">Blog</a>
   </nav>
   <a class="cta" href="#contact" data-scroll>Let's talk ↗</a>
 </header>
-<a class="site-logo" href="index.html" aria-label="Allura Global home"><img class="on-light" src="brand/allura-global-logo.png" alt="Allura Global" width="272" height="200"><img class="on-dark" src="brand/allura-global-logo-light.png" alt="" width="272" height="200"></a>
+<a class="site-logo" href="index.html" aria-label="Allura Media home"><img class="on-light" src="brand/allura-media-logo.png" alt="Allura Media" width="618" height="150"><img class="on-dark" src="brand/allura-media-logo-light.png" alt="" width="618" height="150"></a>
 
 <!-- scroll progress + pinned scroll cue (outside <main> so the idle nudge doesn't move them) -->
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
@@ -409,11 +473,21 @@
 <main>
   <!-- Hero: per-letter rise, stagger from the end (Hero component) -->
   <section class="hero" id="hero">
+    <!-- one photo per service, in the same order as the strip below (photos from alluraglobal.com) -->
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide is-active" style="background-image:url('media/hero-street.webp'); background-position: 70% 40%"></div>
+      <div class="hero-slide" style="background-image:url('media/slide-growth.webp')"></div>
+      <div class="hero-slide" style="background-image:url('media/slide-prosales.webp')"></div>
+      <div class="hero-slide" style="background-image:url('media/slide-capital.webp')"></div>
+      <div class="hero-slide" style="background-image:url('media/slide-skyline.webp')"></div>
+    </div>
     <div class="hero-inner" id="heroInner">
       <div class="hero-copy">
         <p class="hero-eyebrow">Allura Media</p>
-        <h1>Performance marketing, automation &amp; web.</h1>
-        <p class="hero-sub">One team that plans, builds and measures everything off your numbers.</p>
+        <div class="hero-text">
+        <h1>Agentic marketing &amp; <em>automation</em>, built to grow.</h1>
+        <p class="hero-sub">AI agents and workflow automation that take the repetitive work off your team, with a person approving what goes live.</p>
+        </div>
         <div class="hero-ctas">
           <a class="btn-primary" href="#contact" data-scroll>Let's talk <span aria-hidden="true">↗</span></a>
           <a class="btn-ghost" href="services.html">Explore services</a>
@@ -423,44 +497,41 @@
     </div>
   </section>
 
-  <section class="pad" id="intro">
-    <p class="tagline" data-lines>We turn founders’ visions into stories the whole world watches.</p>
-  </section>
 
   <!-- Partners: Allura Global portfolio companies (logos from alluraglobal.com) -->
   <section class="partners light" id="partners">
     <div class="partners-head">
-      <div><p class="partners-kicker">Trusted by</p><h2>Our partners</h2></div>
-      <p>Allura Global portfolio companies &amp; partners we build, launch and grow with.</p>
+      <div><p class="sec-label partners-kicker">Trusted by</p><h2>Our clients</h2></div>
+      <p>Companies we build, launch and grow with.</p>
     </div>
     <div class="partners-viewport">
     <ul class="partners-track" id="partnersTrack">
-      <li><div class="partner"><span class="logo-tile"><img src="partners/lwg.webp" alt="LWG Recruiting logo"></span><span class="name">LWG Recruiting<span class="cat">Healthcare Recruiting</span></span></div></li>
-      <li><div class="partner"><span class="logo-tile"><img src="partners/wide-open-road.webp" alt="Wide Open Road logo"></span><span class="name">Wide Open Road<span class="cat">Compliance &amp; Dispatch</span></span></div></li>
-      <li><div class="partner"><span class="logo-tile"><img src="partners/empire-logging.webp" alt="Empire Logging logo"></span><span class="name">Empire Logging<span class="cat">Forestry &amp; Energy Products</span></span></div></li>
-      <li><div class="partner"><span class="logo-tile"><img src="partners/ave-holdings.webp" alt="AVE Holdings logo"></span><span class="name">AVE Holdings<span class="cat">Mergers &amp; Acquisitions</span></span></div></li>
-      <li><div class="partner"><span class="logo-tile crop" style="--w:357%;--l:8.6%;--t:5.7%"><img src="partners/medacube.png" alt="MedaCube logo"></span><span class="name">MedaCube<span class="cat">Medication Management</span></span></div></li>
-      <li><div class="partner"><span class="logo-tile crop" style="--w:433%;--l:-338.5%;--t:8.3%"><img src="partners/gigbench.png" alt="gigBench logo"></span><span class="name">gigBench<span class="cat">AEC Freelance Talent</span></span></div></li>
+      <li><div class="partner" title="LWG Recruiting"><img src="partners/logos-light/lwg.png" alt="LWG Recruiting"></div></li>
+      <li><div class="partner" title="Wide Open Road"><img src="partners/logos-light/wide-open-road.png" alt="Wide Open Road"></div></li>
+      <li><div class="partner" title="Empire Logging"><img src="partners/logos-light/empire-logging.png" alt="Empire Logging"></div></li>
+      <li><div class="partner" title="AVE Holdings"><img src="partners/logos-light/ave-holdings.png" alt="AVE Holdings"></div></li>
+      <li><div class="partner" title="MedaCube"><img src="partners/logos-light/medacube.png" alt="MedaCube"></div></li>
+      <li><div class="partner" title="gigBench"><img src="partners/logos-light/gigbench.png" alt="gigBench"></div></li>
     </ul>
     </div>
   </section>
 
   <section class="pad light works-section">
-    <div class="works-heading"><p>Case studies</p><a href="#">See the work <span aria-hidden="true">↗</span></a></div>
+    <div class="works-heading"><div><p class="sec-label works-kicker">Selected work</p><h2>Case studies</h2></div><a class="services-all" href="case-studies.html">All case studies <span aria-hidden="true">↗</span></a></div>
     <!-- Each item: thumbnail + client name; on hover a card follows the cursor with the case-study label and a preview.
          To use real footage, replace the .media contents with <video autoplay muted loop playsinline src="..."></video>. -->
     <div class="works" id="works">
-      <a class="item" href="#" data-name="Brand Launch">
+      <a class="item" href="#contact" data-scroll data-name="Brand Launch">
         <div class="thumbnail"><div class="footage" style="background:#1d1033"><i></i><i></i><i></i></div></div>
         <span class="client">Northwind</span>
         <div class="hover-wrap"><div class="hover-image"><span class="label-mask"><span></span></span><div class="image-wrap big"><div class="media"><div class="footage" style="background:#0d2a2a"><i></i><i></i><i></i><i></i></div></div></div></div></div>
       </a>
-      <a class="item" href="#" data-name="Original Series">
+      <a class="item" href="#contact" data-scroll data-name="Original Series">
         <div class="thumbnail"><div class="footage" style="background:#2a0f12"><i></i><i></i></div></div>
         <span class="client">Lumen Studios</span>
         <div class="hover-wrap"><div class="hover-image"><span class="label-mask"><span></span></span><div class="image-wrap"><div class="media"><div class="footage" style="background:#1a1238"><i></i><i></i><i></i></div></div></div></div></div>
       </a>
-      <a class="item" href="#" data-name="Creator Campaign">
+      <a class="item" href="#contact" data-scroll data-name="Creator Campaign">
         <div class="thumbnail"><div class="footage" style="background:#121c33"><i></i><i></i><i></i><i></i></div></div>
         <span class="client">Halo Audio</span>
         <div class="hover-wrap"><div class="hover-image"><span class="label-mask"><span></span></span><div class="image-wrap"><div class="media"><div class="footage" style="background:#331a0c"><i></i><i></i></div></div></div></div></div>
@@ -468,9 +539,10 @@
     </div>
   </section>
 
-  <section class="pad" id="services">
+  <section class="pad tone-light" id="services">
     <div class="services-head">
-      <h2><span class="mask"><span>Services</span></span></h2>
+      <div><p class="sec-label">What we do</p><h2><span class="mask"><span>Services</span></span></h2></div>
+      <a class="services-all" href="services.html">View all services <span aria-hidden="true">↗</span></a>
     </div>
     <!-- rendered from the shared list in menu.js (ALLURA.services) -->
     <ol class="svc-index" id="svcIndex"></ol>
@@ -479,23 +551,23 @@
   <!-- Quote: from "Expansion of Targeted Real Estate Equities" (alluraglobal.com/newsevents) -->
   <section class="quote" id="quote">
     <figure>
-      <p class="quote-eyebrow">In their words</p>
-      <blockquote id="quoteText">“We are very excited to grow our relationship with Marcum and Allura and look forward to the growth that will result from this reorganization.”</blockquote>
+      <p class="sec-label quote-eyebrow">Client testimonial</p>
+      <blockquote id="quoteText">We are very excited to grow our relationship with Marcum and Allura and look forward to the growth that will result from this reorganization.</blockquote>
       <figcaption>
         <span class="avatar" aria-hidden="true">DS</span>
         <span><strong>Daniel Steinberg</strong><small>Founder, Targeted Real Estate Equities</small></span>
-        <a href="blog.html#targeted-real-estate-equities">Read the story →</a>
+        <a href="blog.html#targeted-real-estate-equities">Read the story <span class="arr">→</span></a>
       </figcaption>
     </figure>
   </section>
 
 
-  <section class="pad" id="contact">
+  <section class="pad tone-light" id="contact">
     <div class="contact">
       <div>
-        <h2><span class="mask"><span>Let's</span></span><span class="mask"><span>talk.</span></span></h2>
+        <h2><span class="mask"><span>Let's</span></span> <span class="mask"><span>talk.</span></span></h2>
         <p class="lead">Tell us where you want to grow. We'll come back within one business day with next steps.</p>
-        <a class="mail" href="mailto:hello@alluramedia.com">hello@alluramedia.com ↗</a>
+        <a class="mail" href="mailto:hello@alluramedia.com">hello@alluramedia.com <span class="arr">↗</span></a>
       </div>
       <form id="contactForm">
         <label>Name<input name="name" autocomplete="name" required></label>
@@ -504,9 +576,11 @@
         <fieldset>
           <legend>I'm interested in</legend>
           <div class="chips">
-            <label><input type="checkbox" name="interest" value="Marketing"><span>Marketing</span></label>
-            <label><input type="checkbox" name="interest" value="Website"><span>Website</span></label>
-            <label><input type="checkbox" name="interest" value="Both"><span>Both</span></label>
+            <label><input type="checkbox" name="interest" value="Agentic marketing & automation"><span>Agentic &amp; automation</span></label>
+            <label><input type="checkbox" name="interest" value="Performance marketing"><span>Performance marketing</span></label>
+            <label><input type="checkbox" name="interest" value="Growth marketing"><span>Growth marketing</span></label>
+            <label><input type="checkbox" name="interest" value="Web & ecommerce"><span>Web &amp; ecommerce</span></label>
+            <label><input type="checkbox" name="interest" value="Marketing analytics"><span>Marketing analytics</span></label>
             <label><input type="checkbox" name="interest" value="Not sure yet"><span>Not sure yet</span></label>
           </div>
         </fieldset>
@@ -517,9 +591,20 @@
   </section>
 </main>
 
-<footer>
-  <div class="row"><span>hello@alluramedia.com</span><span>Instagram · LinkedIn · YouTube</span><span>© Allura Media</span></div>
-  <div class="logo" aria-label="Allura Media" data-split id="footLogo"></div>
+<footer class="site-foot">
+  <div class="foot-top">
+    <a class="foot-brand" href="index.html" aria-label="Allura Media home"><img src="brand/allura-media-logo-light.png" alt="Allura Media" width="618" height="150"></a>
+    <a class="foot-cta" href="#contact" data-scroll>Let's talk <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="foot-grid">
+    <div class="foot-about">
+      <p>Agentic marketing &amp; automation, performance marketing, growth marketing, web and analytics, run by one team that works off your numbers.</p>
+    </div>
+    <nav aria-label="Services"><h4>Services</h4><div data-foot-services></div></nav>
+    <nav aria-label="Company"><h4>Company</h4><a href="case-studies.html">Case studies</a><a href="services.html">All services</a><a href="tools.html">Free tools</a><a href="blog.html">Blog</a></nav>
+    <div class="foot-contact"><h4>Get in touch</h4><a href="mailto:hello@alluramedia.com">hello@alluramedia.com</a><a class="foot-social" href="https://www.linkedin.com/company/allura-global/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></div>
+  </div>
+  <div class="foot-bar"><span>© <span data-year>2026</span> Allura Media. All rights reserved.</span><a href="https://www.alluraglobal.com/" target="_blank" rel="noopener">An Allura Global company <span class="arr">↗</span></a></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -553,12 +638,6 @@ fitLogos();
 document.fonts.ready.then(() => { fitLogos(); ScrollTrigger.refresh(); });
 addEventListener("resize", fitLogos);
 
-// ---- tagline: mask each word for a rise reveal; real spaces between masks keep natural wrapping at any width ----
-document.querySelectorAll("[data-lines]").forEach(el => {
-  const words = el.textContent.trim().split(/\s+/);
-  el.innerHTML = words.map(w => `<span class="wmask"><span>${w}</span></span>`).join(" ");
-});
-
 // ---- Lenis smooth scroll driven by GSAP's ticker ----
 const lenis = new Lenis({ lerp: 0.1 });
 lenis.on("scroll", ScrollTrigger.update);
@@ -575,13 +654,85 @@ document.getElementById("heroServices").innerHTML = ALLURA.services.map(g => `
   <li><a href="services/${g.page}.html"><span class="n">${g.num}</span><strong>${g.title}</strong></a></li>`).join("");
 gsap.set(heroInner, { autoAlpha: 1 });
 gsap.timeline({ defaults: { ease: "expo.out", duration: 1.4 } })
-  .from(".hero-copy > *", { opacity: 0, y: 28, stagger: .1, clearProps: "opacity,transform" }, .15)
+  .from([".hero-eyebrow", ".hero h1", ".hero-sub", ".hero-ctas"], { opacity: 0, y: 28, stagger: .1, clearProps: "opacity,transform" }, .15)
   .from(".hero-strip li", { opacity: 0, y: 14, stagger: .06, clearProps: "opacity,transform" }, .6)
   .from(".scroll-cue", { opacity: 0, duration: .8, clearProps: "opacity" }, .9);
 
+// ---- Hero slideshow: one slide per service, 8s each; the matching 01-05 item is highlighted ----
+// The headline and subheading change with each slide (same order as the 01-05 strip).
+// Hovering an item shows its photo and pauses; leaving resumes. Pauses while the tab is hidden.
+(() => {
+  const SLIDE_MS = 8000;   // long enough to read a headline plus a two-line subheading
+  const HERO_COPY = [
+    ["Agentic marketing &amp; <em>automation</em>, built to grow.",
+     "AI agents and workflow automation that take the repetitive work off your team, with a person approving what goes live."],
+    ["Paid media that answers to <em>revenue</em>.",
+     "Google, Meta and LinkedIn ads planned around your margins, with every budget decision tied to profit, not platform clicks."],
+    ["Get found in Google and in <em>AI</em> answers.",
+     "SEO and AI search visibility (AEO &amp; GEO), content, and email marketing for organic growth that compounds."],
+    ["Sites and stores built to <em>convert</em>.",
+     "Fast websites, Shopify and WordPress builds and landing pages your team can update without a developer."],
+    ["Marketing numbers you can <em>trust</em>.",
+     "GA4, conversion tracking and attribution that show which channels actually drive revenue."],
+  ];
+  const title = document.querySelector(".hero h1");
+  const sub = document.querySelector(".hero-sub");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Reserve the height of the tallest headline + subheading so the buttons below never jump
+  const textBox = document.querySelector(".hero-text");
+  const lockHeights = () => {
+    const keep = [title.innerHTML, sub.innerHTML];
+    textBox.style.minHeight = "";
+    let h = 0;
+    HERO_COPY.forEach(([t, s]) => { title.innerHTML = t; sub.innerHTML = s; h = Math.max(h, textBox.offsetHeight); });
+    [title.innerHTML, sub.innerHTML] = keep;
+    textBox.style.minHeight = h + "px";
+  };
+  lockHeights();
+  let resizeTimer;
+  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(lockHeights, 150); });
+
+  let shownCopy = 0;
+  const swapCopy = i => {
+    if (i === shownCopy) return;
+    shownCopy = i;
+    const [t, s] = HERO_COPY[i];
+    gsap.killTweensOf([title, sub]);
+    if (reduceMotion) { title.innerHTML = t; sub.innerHTML = s; return; }
+    gsap.timeline()
+      .to([title, sub], { opacity: 0, y: -14, duration: .35, ease: "power2.in", stagger: .05 })
+      .add(() => { title.innerHTML = t; sub.innerHTML = s; })
+      .fromTo([title, sub], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .9, ease: "expo.out", stagger: .08, clearProps: "opacity,transform" });
+  };
+
+  const slides = [...document.querySelectorAll(".hero-slide")];
+  const items = [...document.querySelectorAll("#heroServices li")];
+  const strip = document.getElementById("heroServices");
+  strip.style.setProperty("--slide-ms", SLIDE_MS + "ms");
+  let current = 0, timer, paused = false;
+  const show = i => {
+    current = (i + slides.length) % slides.length;
+    swapCopy(current);
+    slides.forEach((s, k) => s.classList.toggle("is-active", k === current));
+    items.forEach((li, k) => {
+      li.classList.remove("is-active");
+      if (k === current) { void li.offsetWidth; li.classList.add("is-active"); }   // restart the progress bar
+      li.classList.toggle("is-paused", paused);
+    });
+  };
+  const schedule = () => { clearTimeout(timer); if (!paused) timer = setTimeout(() => { show(current + 1); schedule(); }, SLIDE_MS); };
+  items.forEach((li, k) => {
+    li.addEventListener("mouseenter", () => { paused = true; clearTimeout(timer); show(k); });
+    li.addEventListener("mouseleave", () => { paused = false; show(current); schedule(); });
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else { show(current); schedule(); } });
+  show(0); schedule();
+})();
+
 // Scroll cue: jumps to the next section; fades away once the visitor has started scrolling
 const scrollCue = document.getElementById("scrollCue");
-scrollCue.addEventListener("click", () => lenis.scrollTo("#intro", { duration: 1.4, easing: gsap.parseEase("expo.inOut") }));
+scrollCue.addEventListener("click", () => lenis.scrollTo("#partners", { duration: 1.4, easing: gsap.parseEase("expo.inOut") }));
 lenis.on("scroll", ({ scroll }) => scrollCue.classList.toggle("is-hidden", scroll > 60));
 
 // Progress bar across the top: how far down the page you are
@@ -612,11 +763,6 @@ addEventListener("load", () => {
 const mouse = { x: -1e3, y: -1e3 };
 addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 
-// ---- Tagline: hidden below the fold; words rise and fade in one by one once it scrolls into view ----
-gsap.from(".tagline .wmask > span", {
-  yPercent: 110, opacity: 0, rotate: 4, duration: 1.5, ease: "expo.out", stagger: .06,
-  scrollTrigger: { trigger: ".tagline", start: "top 75%" }
-});
 
 // ---- Featured works: each card clips in from the bottom as it enters ----
 document.querySelectorAll("#works .item").forEach(item => {
@@ -669,7 +815,7 @@ document.getElementById("svcIndex").innerHTML = ALLURA.services.map(g => `
     </ul>
   </li>`).join("");
 gsap.from("#services h2 .mask > span", {
-  yPercent: 110, duration: 1.6, ease: "expo.out",
+  yPercent: 130, duration: 1.6, ease: "expo.out",
   scrollTrigger: { trigger: "#services", start: "top 80%" }
 });
 // Each group row reveals as it enters (rows entering together stagger): line draws, content fades up fully.
@@ -689,7 +835,7 @@ rows.forEach(r => ScrollTrigger.create({
 
 // ---- Contact: heading rise + form fields fade up ----
 gsap.from("#contact h2 .mask > span", {
-  yPercent: 110, duration: 1.6, ease: "expo.out", stagger: .1,
+  yPercent: 130, duration: 1.6, ease: "expo.out", stagger: .1,
   scrollTrigger: { trigger: "#contact", start: "top 75%" }
 });
 gsap.from("#contact .lead, #contact .mail, #contactForm > *", {
@@ -760,12 +906,6 @@ gsap.timeline({ scrollTrigger: { trigger: "#partners", start: "top 85%" } })
   .from("#partners .partners-head > *", { y: 24, opacity: 0, duration: 1.2, ease: "expo.out", stagger: .08, clearProps: "opacity,transform" })
   .from("#partnersTrack .partner", { y: 40, opacity: 0, duration: 1.4, ease: "expo.out", stagger: .04, clearProps: "opacity,transform" }, .1);
 
-// ---- Footer logo replays the hero reveal when it scrolls in ----
-const footLetters = document.querySelectorAll("#footLogo .letter");
-gsap.fromTo(footLetters, { yPercent: -110 }, {
-  yPercent: 0, duration: 2.3, ease: "expo.out", stagger: { amount: .3, from: "end" },
-  scrollTrigger: { trigger: "#footLogo", start: "top 95%" }
-});
 </script>
 </body>
 </html>

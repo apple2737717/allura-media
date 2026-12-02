@@ -7,3 +7,9 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# temporary image downloads
+.cand/
+
+# local backups before redesigns
+_backup/

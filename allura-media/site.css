@@ -1,11 +1,12 @@
 /* Shared base for inner pages (services.html, tools.html): tokens, header, page hero, footer wordmark. */
 :root {
-  --bg: #000;
+  --bg: #171717;
   --fg: #fff;
   --muted: rgba(255,255,255,.55);
   --light-bg: #f2f0ec;
   --light-fg: #0b0b0b;
-  --gutter: clamp(16px, 2.2vw, 32px);
+  --edge: clamp(20px, 3.6vw, 56px);   /* navbar/logo distance from the window edge */
+  --gutter: max(var(--edge), calc((100vw - 1440px) / 2));   /* page content: same as --edge, but never wider than a centred 1440px column */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html.lenis, html.lenis body { height: auto; }
@@ -40,7 +41,7 @@ header.site nav a.active::after { transform: scaleX(1); }
 /* ---------- Page hero ---------- */
 .page-hero { padding: clamp(120px, 22vh, 220px) var(--gutter) clamp(48px, 8vh, 96px); }
 .page-hero h1 { font-size: clamp(64px, 13vw, 220px); font-weight: 400; letter-spacing: -.055em; line-height: .86; }
-.mask { display: block; overflow: hidden; padding-bottom: .06em; }
+.mask { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.1em; }   /* room for descenders (g, y, p); net spacing unchanged */
 .mask > span { display: block; }
 .page-hero .sub { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gutter); margin-top: 32px; flex-wrap: wrap; font-size: 16px; color: var(--muted); }
 .page-hero .sub p { max-width: 44ch; line-height: 1.4; }

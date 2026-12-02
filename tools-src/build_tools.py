@@ -44,21 +44,18 @@ def header(prefix, active):
   <span class="brand-slot" aria-hidden="true"></span>
   <nav aria-label="Main">
     {link("index.html", "Home")}
-    {link("index.html#works", "Case studies")}
+    {link("case-studies.html", "Case studies")}
     {link("services.html", "Services", ' data-menu="services"')}
     {link("tools.html", "Tools", ' data-menu="tools"')}
     {link("blog.html", "Blog")}
   </nav>
   <a class="cta" href="{prefix}index.html#contact">Let's talk ↗</a>
 </header>
-<a class="site-logo" href="{prefix}index.html" aria-label="Allura Global home"><img class="on-light" src="{prefix}brand/allura-global-logo.png" alt="Allura Global" width="272" height="200"><img class="on-dark" src="{prefix}brand/allura-global-logo-light.png" alt="" width="272" height="200"></a>'''
+<a class="site-logo" href="{prefix}index.html" aria-label="Allura Media home"><img class="on-light" src="{prefix}brand/allura-media-logo.png" alt="Allura Media" width="618" height="150"><img class="on-dark" src="{prefix}brand/allura-media-logo-light.png" alt="" width="618" height="150"></a>'''
 
 
-def footer():
-    return '''<footer>
-  <div class="row"><span>hello@alluramedia.com</span><span>Instagram · LinkedIn · YouTube</span><span>© Allura Media</span></div>
-  <div class="logo" aria-label="Allura Media" data-split></div>
-</footer>'''
+def footer(prefix=""):
+    return ('<footer class="site-foot">\n  <div class="foot-top">\n    <a class="foot-brand" href="' + prefix + 'index.html" aria-label="Allura Media home"><img src="' + prefix + 'brand/allura-media-logo-light.png" alt="Allura Media" width="618" height="150"></a>\n    <a class="foot-cta" href="' + prefix + 'index.html#contact">Let\'s talk <span aria-hidden="true">↗</span></a>\n  </div>\n  <div class="foot-grid">\n    <div class="foot-about">\n      <p>Agentic marketing &amp; automation, performance marketing, growth marketing, web and analytics, run by one team that works off your numbers.</p>\n    </div>\n    <nav aria-label="Services"><h4>Services</h4><div data-foot-services></div></nav>\n    <nav aria-label="Company"><h4>Company</h4><a href="' + prefix + 'case-studies.html">Case studies</a><a href="' + prefix + 'services.html">All services</a><a href="' + prefix + 'tools.html">Free tools</a><a href="' + prefix + 'blog.html">Blog</a></nav>\n    <div class="foot-contact"><h4>Get in touch</h4><a href="mailto:hello@alluramedia.com">hello@alluramedia.com</a><a class="foot-social" href="https://www.linkedin.com/company/allura-global/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></div>\n  </div>\n  <div class="foot-bar"><span>© <span data-year>2026</span> Allura Media. All rights reserved.</span><a href="https://www.alluraglobal.com/" target="_blank" rel="noopener">An Allura Global company <span class="arr">↗</span></a></div>\n</footer>')
 
 
 def head(title, meta, canonical, prefix, ld, extra_css=()):
@@ -69,6 +66,10 @@ def head(title, meta, canonical, prefix, ld, extra_css=()):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
+<link rel="icon" href="{prefix}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{prefix}brand/icon/favicon-32.png">
+<link rel="apple-touch-icon" href="{prefix}brand/icon/apple-touch-icon.png">
+<meta name="theme-color" content="#171717">
 <meta name="description" content="{e(meta)}">
 <link rel="canonical" href="{canonical}">
 <meta name="robots" content="index, follow">
@@ -101,7 +102,7 @@ def scripts(prefix, extra=""):
 <script src="{prefix}site.js?v={VERSION}"></script>
 {extra}
 <script>
-gsap.utils.toArray(".tool-content section, .related, .tool-card").forEach(el =>
+gsap.utils.toArray(".tool-content section, .related").forEach(el =>
   gsap.from(el, {{ y: 30, opacity: 0, duration: 1.2, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: {{ trigger: el, start: "top 92%" }} }}));
 gsap.from(".tool-hero > *, .tool-app", {{ y: 30, opacity: 0, duration: 1.3, ease: "expo.out", stagger: .08, clearProps: "transform,opacity" }});
 </script>
@@ -112,7 +113,7 @@ gsap.from(".tool-hero > *, .tool-app", {{ y: 30, opacity: 0, duration: 1.3, ease
 
 def card(t, prefix):
     return (f'<li class="tool-card" data-cat="{e(t["category"])}"><a href="{prefix}{t["slug"]}.html">'
-            f'<small>{e(t["category"])}</small><strong>{e(t["name"])}</strong><span>{e(t["short"])}</span><em>Open tool →</em></a></li>')
+            f'<small>{e(t["category"])}</small><strong>{e(t["name"])}</strong><span>{e(t["short"])}</span><em>Open tool <span class="arr">→</span></em></a></li>')
 
 
 def tool_page(t):
@@ -145,10 +146,6 @@ def tool_page(t):
     related = "\n".join(card(BY_SLUG[s], "") for s in t["related"] if s in BY_SLUG)
     return head(t["title"], t["meta"], url, "../", ld) + header("../", "Tools") + f'''
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><ol>
-    <li><a href="../index.html">Home</a></li><li><a href="../tools.html">Tools</a></li><li aria-current="page">{e(t["name"])}</li>
-  </ol></nav>
-
   <section class="tool-hero">
     <div>
       <p class="cat">{e(t["category"])} tool</p>
@@ -156,7 +153,10 @@ def tool_page(t):
     </div>
     <div>
       <p class="lead">{e(t["lead"])}</p>
-      <ul class="facts"><li>Free</li><li>No sign-up</li><li>Runs in your browser</li></ul>
+      <div class="tool-hero-actions">
+        <a class="pill-btn" href="#tool">Use the tool <span aria-hidden="true">↓</span></a>
+        <ul class="facts"><li>Free</li><li>No sign-up</li><li>Runs in your browser</li></ul>
+      </div>
     </div>
   </section>
 
@@ -165,7 +165,7 @@ def tool_page(t):
 {t["widget"].strip()}
   </section>
 
-  <article class="tool-content">
+  <article class="tool-content tone-light">
 {sections}
   <section class="faq">
     <h2>Frequently asked questions</h2>
@@ -186,7 +186,7 @@ def tool_page(t):
   </section>
 </main>
 
-{footer()}
+{footer('../')}
 
 <script src="tool-common.js?v={VERSION}"></script>
 <script>
@@ -229,7 +229,8 @@ def hub():
     old = {"budget-planner": "google-ads-budget-calculator", "serp-preview": "serp-snippet-preview"}
     return head(title, meta, url, "", ld) + header("", "Tools") + f'''
 <main>
-  <section class="page-hero">
+  <section class="page-hero photo" style="--hero-img:url('media/slide-prosales.webp')">
+    <p class="page-eyebrow">Allura Media</p>
     <h1><span class="mask"><span>Free marketing</span></span><span class="mask"><span>tools</span></span></h1>
     <div class="sub">
       <p>{len(TOOLS)} calculators, builders and audits our team uses every day: for paid media, measurement, SEO and conversion. Free, no sign-up, and everything runs in your browser.</p>
@@ -241,7 +242,7 @@ def hub():
 {cards}
   </ul></div>
 
-  <article class="tool-content">
+  <article class="tool-content tone-light">
   <section>
     <h2>Why we built these tools</h2>
     <p>Every week our paid media, search and web teams run the same checks for clients: is this campaign profitable, how much budget does this goal need, will this ad or page title fit, is this page set up to convert? We turned those checks into tools so you can answer the same questions yourself in seconds.</p>
@@ -263,7 +264,7 @@ def hub():
   </section>
 </main>
 
-{footer()}
+{footer('')}
 ''' + scripts("", extra=f'''<script>
 // category filter
 const chips = [...document.querySelectorAll(".hub-filter button")];
@@ -310,7 +311,8 @@ def section_page(s):
         ],
     }
     title = s["title"]
-    lines = [title.split(" & ")[0] + " &", title.split(" & ")[1]] if " & " in title else title.split(" ", 1)
+    # non-breaking space keeps the "&" with the word before it, so it never wraps onto a line by itself
+    lines = [title.split(" & ")[0] + " &", title.split(" & ")[1]] if " & " in title else title.split(" ", 1)
     h1 = "".join(f'<span class="mask"><span>{e(l)}</span></span>' for l in lines)
     rows = "\n".join(
         f'      <li class="sv-row" id="{i["slug"]}"><span class="n">{s["num"]}.{n:02d}</span><h3>{e(i["name"])}</h3><p>{e(i["blurb"])}</p>'
@@ -327,25 +329,19 @@ def section_page(s):
     script = SECTION_SCRIPT
     return head(s["title_tag"], s["meta"], url, "../", ld, extra_css=("services/service.css",)) + header("../", "Services") + f'''
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><ol>
-    <li><a href="../index.html">Home</a></li><li><a href="../services.html">Services</a></li><li aria-current="page">{e(title)}</li>
-  </ol></nav>
-
-  <section class="sv-hero">
-    <span class="sv-num" aria-hidden="true">{s["num"]}</span>
+  <section class="sv-hero photo" style="--hero-img:url('../media/{s["img"]}')">
     <div class="sv-hero-grid">
       <div>
-        <p class="sv-kicker">Service {s["num"]} of {len(SECTIONS):02d}</p>
+        <a class="page-eyebrow sv-eyebrow" href="../services.html">Services</a>
         <h1 aria-label="{e(title)}">{h1}</h1>
       </div>
-      <div>
+      <div class="sv-hero-side">
         <p class="lead">{e(s["lead"])}</p>
         <div class="btn-row"><a class="pill-btn" href="../index.html#contact">Talk to our team ↗</a><a class="sv-ghost" href="#included">See what's included</a></div>
       </div>
     </div>
     <nav class="sv-jump" aria-label="On this page">
       <a href="#included">What's included</a><a href="#outcomes">Outcomes</a><a href="#fit">Who it's for</a><a href="#process">How we work</a><a href="#faq">FAQ</a>
-      <span class="meta">{len(s["items"])} services · Free first consultation</span>
     </nav>
   </section>
 
@@ -383,7 +379,7 @@ def section_page(s):
     </ol>
   </section>
 
-  <section class="sv-sec" id="faq">
+  <section class="sv-sec sv-light tone-light" id="faq">
     <div class="sv-faq">
       <div class="aside">
         <h2 class="sv-h2">FAQ</h2>
@@ -395,36 +391,28 @@ def section_page(s):
     </div>
   </section>
 
-  <section class="sv-sec" id="tools">
-    <div class="sv-head"><h2 class="sv-h2">Free tools</h2><a class="sv-kicker" href="../tools.html">All tools →</a></div>
-    <ul class="tool-cards">
-{tools}
-    </ul>
-  </section>
 
   <section class="sv-sec" id="other">
-    <div class="sv-head"><h2 class="sv-h2">Other services</h2><a class="sv-kicker" href="../services.html">All services →</a></div>
+    <div class="sv-head"><h2 class="sv-h2">Other services</h2><a class="sv-kicker" href="../services.html">All services <span class="arr">→</span></a></div>
     <ul class="sv-others">
 {other}
     </ul>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band tone-light">
     <h2><span class="mask"><span>Ready to talk</span></span><span class="mask"><span>{e(" ".join(w if w.isupper() else w.lower() for w in s["short"].split()))}?</span></span></h2>
     <a class="button" href="../index.html#contact">Let's talk ↗</a>
   </section>
 </main>
 
-{footer()}
+{footer('../')}
 ''' + scripts("../", extra=script)
 
 
 SECTION_SCRIPT = """<script>
-// hero: title lines rise, then the rest fades up; the big number drifts on scroll
+// hero: title lines rise, then the rest fades up
 gsap.from(".sv-hero h1 .mask > span", { yPercent: 110, duration: 1.6, ease: "expo.out", stagger: .08, delay: .1 });
 gsap.from(".sv-hero .lead, .sv-hero .btn-row, .sv-jump > *", { y: 20, opacity: 0, duration: 1.2, ease: "expo.out", stagger: .05, delay: .4, clearProps: "transform,opacity" });
-gsap.from(".sv-num", { yPercent: 12, opacity: 0, duration: 2, ease: "expo.out" });
-gsap.to(".sv-num", { yPercent: 25, ease: "none", scrollTrigger: { trigger: ".sv-hero", start: "top top", end: "bottom top", scrub: true } });
 // section headings, rows, cards and signals reveal as they enter
 gsap.utils.toArray(".sv-head, .sv-fit > div:first-child, .sv-faq .aside").forEach(el =>
   gsap.from(el, { y: 30, opacity: 0, duration: 1.2, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: el, start: "top 88%" } }));
@@ -442,9 +430,10 @@ addEventListener("load", () => setTimeout(() => {
 
 
 def sitemap():
-    pages = (["", "services.html", "tools.html", "blog.html"]
+    pages = (["", "case-studies.html", "services.html", "tools.html", "blog.html"]
              + [f"services/{s['page']}.html" for s in SECTIONS]
-             + [f"tools/{t['slug']}.html" for t in TOOLS])
+             + [f"tools/{t['slug']}.html" for t in TOOLS]
+             + [f"case-study-{c['slug']}.html" for c in __import__("cases").CASES])
     urls = "\n".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
 
@@ -452,7 +441,7 @@ def sitemap():
 def update_menu():
     path = OUT / "menu.js"
     src = path.read_text(encoding="utf-8")
-    svc = ",\n".join("    " + json.dumps({k: s[k] for k in ("key", "page", "title", "short", "num", "intro", "items")}, ensure_ascii=False)
+    svc = ",\n".join("    " + json.dumps({k: s[k] for k in ("key", "page", "title", "short", "num", "detail", "intro", "items") if k in s}, ensure_ascii=False)
                      for s in SECTIONS)
     tools = ",\n".join(
         "    " + json.dumps({"slug": t["slug"], "name": t["name"], "category": t["category"], "blurb": t["short"]}, ensure_ascii=False)

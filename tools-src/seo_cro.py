@@ -198,7 +198,7 @@ SCHEMA = dict(
 const F = (k, l, d = "", kind = "text", opt) => ({ k, l, d, kind, opt });
 const TYPES = {
   Organization: [F("name", "Organization name", "Allura Media"), F("url", "Website URL", "https://www.alluramedia.com"), F("logo", "Logo URL", "https://www.alluramedia.com/logo.png"),
-    F("description", "Description", "Growth marketing agency: paid media, content, automation, web and search.", "textarea"), F("email", "Email", "hello@alluramedia.com"), F("telephone", "Phone"),
+    F("description", "Description", "Marketing agency: agentic marketing and automation, performance marketing, growth marketing, web and analytics.", "textarea"), F("email", "Email", "hello@alluramedia.com"), F("telephone", "Phone"),
     F("sameAs", "Social profile URLs (one per line)", "https://www.linkedin.com/company/allura-global/", "textarea")],
   LocalBusiness: [F("subtype", "Business type", "ProfessionalService", "select", ["LocalBusiness", "ProfessionalService", "Restaurant", "Store", "MedicalBusiness", "HomeAndConstructionBusiness", "AutomotiveBusiness", "FinancialService", "LegalService"]),
     F("name", "Business name", "Allura Media"), F("url", "Website URL", "https://www.alluramedia.com"), F("image", "Image or logo URL"), F("telephone", "Phone", "+1-555-123-4567"),
@@ -219,7 +219,7 @@ const TYPES = {
     F("price", "Ticket price"), F("currency", "Currency", "USD"), F("organizer", "Organizer", "Allura Media")]
 };
 const REPEAT_DEFAULTS = {
-  qa: [["What does Allura Media do?", "We run paid media, content, marketing automation, web and search for growing brands."], ["Do you offer free tools?", "Yes. Our calculators and generators are free and need no sign-up."]],
+  qa: [["What does Allura Media do?", "We run agentic marketing and automation, performance marketing, growth marketing, web and analytics for growing brands."], ["Do you offer free tools?", "Yes. Our calculators and generators are free and need no sign-up."]],
   pairs: [["Home", "https://www.alluramedia.com/"], ["Tools", "https://www.alluramedia.com/tools.html"], ["Schema markup generator", "https://www.alluramedia.com/tools/schema-markup-generator.html"]]
 };
 

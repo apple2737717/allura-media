@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Studies | Allura Media</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/icon/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/icon/apple-touch-icon.png">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Selected Allura Media work across agentic marketing and automation, performance marketing, growth marketing, web and analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="menu.css?v=10">
+<style>
+  /* ---------- Filter (same format as Tools / Services) ---------- */
+  .hub-filter { display: flex; flex-wrap: wrap; gap: 8px; padding: clamp(48px, 8vh, 80px) var(--gutter) 24px; }
+  .hub-filter button { font: inherit; font-size: 14px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+  .hub-filter button[aria-pressed="true"] { background: #fff; color: #000; }
+  .hub-filter button:not([aria-pressed="true"]):hover { border-color: #fff; }
+
+  /* ---------- Case cards: first one wide, the rest two per row ---------- */
+  .cases { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0 var(--gutter) clamp(72px, 12vh, 140px); }
+  .case { display: flex; flex-direction: column; padding: 12px; border-radius: 20px; background: #272727; border: 1px solid rgba(255,255,255,.1); transition: border-color .4s, background .4s; }
+  .case[hidden] { display: none; }
+  .case.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(20px, 3vw, 48px); align-items: start; padding: 14px; }
+  .case-visual { display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 12px; background: var(--c1); }
+  .case.wide .case-visual { aspect-ratio: 16 / 9; }
+  .case-visual::before, .case-visual::after { content: ""; position: absolute; width: 80%; aspect-ratio: 1; border-radius: 50%; filter: blur(50px); opacity: .85; transition: transform 1.2s cubic-bezier(.19, 1, .22, 1); }
+  .case-visual::before { background: var(--c2); left: -20%; top: -30%; }
+  .case-visual::after { background: var(--c3); right: -25%; bottom: -35%; }
+  .case-visual span { position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); z-index: 1; font-size: clamp(18px, 1.8vw, 28px); font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+  .case-body { display: flex; flex-direction: column; flex: 1; padding: 18px 10px 10px; }
+  .case.wide .case-body { padding: clamp(4px, 1vw, 12px) clamp(8px, 2vw, 28px) clamp(8px, 2vw, 28px) 0; }
+  .case-type { font-size: 12.5px; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.55); }
+  .case h2 { margin-top: 10px; font-size: clamp(24px, 2.2vw, 34px); font-weight: 400; letter-spacing: -.03em; line-height: 1.1; }
+  .case.wide h2 { font-size: clamp(32px, 3.6vw, 58px); letter-spacing: -.04em; line-height: 1.02; }
+  .case p { margin-top: 12px; max-width: 46ch; font-size: 15.5px; line-height: 1.55; color: rgba(255,255,255,.65); }
+  .case-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-top: 16px; }
+  .case-tags li { padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 12.5px; }
+  .case-link { align-self: flex-start; margin-top: auto; padding-top: 22px; font-size: 14.5px; }
+  .case.wide .case-link { margin-top: 24px; padding: 12px 22px; border-radius: 999px; background: #fff; color: #000; }
+  @media (hover: hover) and (pointer: fine) {
+    .case:hover { border-color: rgba(255,255,255,.28); background: #272727; }
+    .case:hover .case-visual::before { transform: translate(8%, 8%); }
+    .case:hover .case-visual::after { transform: translate(-8%, -8%); }
+  }
+  @media (max-width: 860px) { .cases { grid-template-columns: 1fr; } .case.wide { grid-template-columns: 1fr; } .case.wide .case-body { padding: 18px 10px 10px; } }
+
+  /* ---------- Clients ---------- */
+  .case-clients { padding: clamp(64px, 10vh, 120px) var(--gutter); }
+  .case-clients h2 { font-size: clamp(32px, 3.6vw, 56px); font-weight: 400; letter-spacing: -.04em; line-height: 1; }
+  .case-clients .page-eyebrow { margin-bottom: 14px; }
+  .client-logos { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: clamp(28px, 5vh, 44px); }
+  .client-logos li { display: grid; place-items: center; height: 96px; padding: 0 20px; border-radius: 18px; background: #fff; border: 1px solid rgba(11,11,11,.07); }
+  .client-logos img { max-width: 100%; max-height: 46px; width: auto; height: auto; }
+  @media (max-width: 1000px) { .client-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .client-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <span class="brand-slot" aria-hidden="true"></span>
+  <nav>
+    <a href="index.html">Home</a>
+    <a class="active" href="case-studies.html">Case studies</a>
+    <a href="services.html" data-menu="services">Services</a>
+    <a href="tools.html" data-menu="tools">Tools</a>
+    <a href="blog.html">Blog</a>
+  </nav>
+  <a class="cta" href="index.html#contact">Let's talk ↗</a>
+</header>
+<a class="site-logo" href="index.html" aria-label="Allura Media home"><img class="on-light" src="brand/allura-media-logo.png" alt="Allura Media" width="618" height="150"><img class="on-dark" src="brand/allura-media-logo-light.png" alt="" width="618" height="150"></a>
+
+<main>
+  <section class="page-hero photo" style="--hero-img:url('media/slide-skyline.webp')">
+    <p class="page-eyebrow">Allura Media</p>
+    <h1><span class="mask"><span>Case studies</span></span></h1>
+    <div class="sub">
+      <p>Selected work across agentic marketing and automation, performance marketing, growth marketing, web and analytics.</p>
+    </div>
+  </section>
+
+  <div class="hub-filter" role="group" aria-label="Filter by service" id="caseFilter"></div>
+  <!-- rendered from CASES below -->
+  <ul class="cases" id="cases"></ul>
+
+  <section class="case-clients tone-light">
+    <p class="page-eyebrow">Trusted by</p>
+    <h2>Clients we work with</h2>
+    <ul class="client-logos">
+      <li><img src="partners/logos-light/lwg.png" alt="LWG Recruiting" title="LWG Recruiting"></li>
+      <li><img src="partners/logos-light/wide-open-road.png" alt="Wide Open Road" title="Wide Open Road"></li>
+      <li><img src="partners/logos-light/empire-logging.png" alt="Empire Logging" title="Empire Logging"></li>
+      <li><img src="partners/logos-light/ave-holdings.png" alt="AVE Holdings" title="AVE Holdings"></li>
+      <li><img src="partners/logos-light/medacube.png" alt="MedaCube" title="MedaCube"></li>
+      <li><img src="partners/logos-light/gigbench.png" alt="gigBench" title="gigBench"></li>
+    </ul>
+  </section>
+
+  <section class="cta-band">
+    <h2><span class="mask"><span>Have a project</span></span><span class="mask"><span>in mind?</span></span></h2>
+    <a class="button" href="index.html#contact">Let's talk ↗</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-top">
+    <a class="foot-brand" href="index.html" aria-label="Allura Media home"><img src="brand/allura-media-logo-light.png" alt="Allura Media" width="618" height="150"></a>
+    <a class="foot-cta" href="index.html#contact">Let's talk <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="foot-grid">
+    <div class="foot-about">
+      <p>Agentic marketing &amp; automation, performance marketing, growth marketing, web and analytics, run by one team that works off your numbers.</p>
+    </div>
+    <nav aria-label="Services"><h4>Services</h4><div data-foot-services></div></nav>
+    <nav aria-label="Company"><h4>Company</h4><a href="case-studies.html">Case studies</a><a href="services.html">All services</a><a href="tools.html">Free tools</a><a href="blog.html">Blog</a></nav>
+    <div class="foot-contact"><h4>Get in touch</h4><a href="mailto:hello@alluramedia.com">hello@alluramedia.com</a><a class="foot-social" href="https://www.linkedin.com/company/allura-global/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></div>
+  </div>
+  <div class="foot-bar"><span>© <span data-year>2026</span> Allura Media. All rights reserved.</span><a href="https://www.alluraglobal.com/" target="_blank" rel="noopener">An Allura Global company <span class="arr">↗</span></a></div>
+</footer>
+
+<script src="menu.js?v=10"></script>
+<script>
+// cases:start (generated by tools-src/build_cases.py from tools-src/cases.py)
+const CASES = [
+  {
+    "slug": "northwind",
+    "client": "Northwind",
+    "type": "Brand launch",
+    "colors": [
+      "#1d1033",
+      "#6b2cff",
+      "#ff5a7a"
+    ],
+    "summary": "Positioning, identity and launch campaign for a new consumer brand.",
+    "services": [
+      "Performance Marketing",
+      "Growth Marketing"
+    ]
+  },
+  {
+    "slug": "lumen-studios",
+    "client": "Lumen Studios",
+    "type": "Original series",
+    "colors": [
+      "#2a0f12",
+      "#ff5a7a",
+      "#ffb547"
+    ],
+    "summary": "Production and distribution of an original video series across social.",
+    "services": [
+      "Growth Marketing"
+    ]
+  },
+  {
+    "slug": "halo-audio",
+    "client": "Halo Audio",
+    "type": "Creator campaign",
+    "colors": [
+      "#121c33",
+      "#18d1c5",
+      "#6b2cff"
+    ],
+    "summary": "Creator partnerships and paid social built around a product launch.",
+    "services": [
+      "Performance Marketing",
+      "Growth Marketing"
+    ]
+  }
+];
+// cases:end
+const esc = t => t.replace(/&/g, "&amp;");
+const list = document.getElementById("cases");
+list.innerHTML = CASES.map((c, i) => `
+  <li class="case${i === 0 ? " wide" : ""}" data-services="${c.services.join("|")}">
+    <a class="case-visual" href="case-study-${c.slug}.html" aria-hidden="true" tabindex="-1" style="--c1:${c.colors[0]};--c2:${c.colors[1]};--c3:${c.colors[2]}"><span>${esc(c.client)}</span></a>
+    <div class="case-body">
+      <p class="case-type">${esc(c.type)}</p>
+      <h2>${esc(c.client)}</h2>
+      <p>${esc(c.summary)}</p>
+      <ul class="case-tags">${c.services.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+      <a class="case-link" href="case-study-${c.slug}.html">View case study →</a>
+    </div>
+  </li>`).join("");
+
+// filter by service, same format as the Tools page; the first case shown is the wide one
+const services = ALLURA.services.map(s => s.title).filter(t => CASES.some(c => c.services.includes(t)));
+const filter = document.getElementById("caseFilter");
+filter.innerHTML = `<button type="button" data-s="all" aria-pressed="true">All (${CASES.length})</button>` +
+  services.map(t => `<button type="button" data-s="${esc(t)}" aria-pressed="false">${esc(t)} (${CASES.filter(c => c.services.includes(t)).length})</button>`).join("");
+filter.addEventListener("click", e => {
+  const b = e.target.closest("button[data-s]");
+  if (!b) return;
+  filter.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  let first = true;
+  list.querySelectorAll(".case").forEach(el => {
+    const show = b.dataset.s === "all" || el.dataset.services.split("|").includes(b.dataset.s);
+    el.hidden = !show; el.classList.toggle("wide", show && first); if (show) first = false;
+  });
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="site.js?v=10"></script>
+</body>
+</html>
