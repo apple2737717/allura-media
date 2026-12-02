@@ -1,7 +1,8 @@
 """Case studies: one entry per project. Used by build_cases.py for the Case studies page cards and each detail page.
 
-PLACEHOLDERS: these three projects (Northwind, Lumen Studios, Halo Audio) are sample content that matches the home
-page's Case studies cards. Replace them with real projects before the site goes live. "results" is deliberately empty:
+PLACEHOLDERS: every project here is sample content. The first three (Northwind, Lumen Studios, Halo Audio) match the
+home page's Case studies cards; Parcel & Pine, Fieldstone Supply, Brightline Clinics and Ridgeway Outfitters were added
+so every service has an example. Replace them with real projects before the site goes live. "results" is deliberately empty:
 add real figures only (an empty list shows a short "results to be added" note instead of made-up numbers).
 
 Fields
@@ -91,6 +92,94 @@ CASES = [
                       "Paid social campaigns", "Launch landing page", "Attribution and launch report"],
         outcome="Halo Audio launched with a group of creators who fit the brand, a library of creator content cleared for "
                 "ads, and reporting that shows which partners and ads drove sales, ready to reuse for the next product.",
+        results=[],
+    ),
+    dict(
+        slug="parcel-and-pine", client="Parcel & Pine", type="Marketing automation",
+        colors=["#0f1f1a", "#2fbf8f", "#f2884b"],
+        summary="AI-assisted lifecycle marketing that runs every week without a big in-house team.",
+        services=["Agentic Marketing & Automation", "Performance Marketing"],
+        brief="Parcel & Pine sells home goods online with a team of four. Email, ads and reporting were all done by hand, "
+              "and the founders asked for a setup that kept customers hearing from them without taking over their week.",
+        challenge="Every campaign started from a blank page, product data lived in three places, and nobody had time to "
+                  "check what was working. The new setup had to save hours, not add another tool to babysit.",
+        approach=[
+            ("Process audit", "A map of every recurring marketing task, how long it took and which ones a system could take over."),
+            ("Lifecycle flows", "Welcome, browse, cart, post-purchase and win-back flows built on the store's own product and order data."),
+            ("AI-assisted drafting", "Agents that draft weekly emails and ad variations from the product catalogue for the team to review and approve."),
+            ("Ad feed automation", "Product feeds and rules that keep shopping ads in line with stock and pricing."),
+            ("Automated reporting", "A weekly summary that lands in the founders' inbox with what ran, what sold and what to look at next."),
+        ],
+        deliverables=["Marketing process map", "Lifecycle email flows", "AI drafting workflows with approval steps",
+                      "Shopping feed rules", "Automated weekly report"],
+        outcome="Parcel & Pine now runs a full lifecycle and paid programme with a small team. Drafts arrive ready to "
+                "review, feeds stay current on their own, and the weekly report tells the founders where to spend time.",
+        results=[],
+    ),
+    dict(
+        slug="fieldstone-supply", client="Fieldstone Supply", type="Ecommerce rebuild",
+        colors=["#1a1512", "#f2884b", "#ffd08a"],
+        summary="A faster store and a clearer path from product page to checkout for a B2B supplier.",
+        services=["Web & Ecommerce", "Marketing Analytics"],
+        brief="Fieldstone Supply sells building materials to contractors and trade buyers. Their store was slow, hard to "
+              "search and hid trade pricing behind phone calls, and they asked for a site their customers could actually order from.",
+        challenge="Thousands of products, account-specific pricing and buyers ordering from phones on job sites. The rebuild "
+                  "had to keep existing accounts working and could not lose search traffic the old site already had.",
+        approach=[
+            ("Customer interviews", "Calls with trade buyers and the sales team to find where ordering broke down."),
+            ("Catalogue and search", "Cleaned product data, clearer categories and search that understands trade terms and part numbers."),
+            ("Store rebuild", "A faster storefront with trade accounts, saved lists and quick reorder built for mobile."),
+            ("SEO migration", "Redirects, structured data and page-by-page checks so existing rankings carried over."),
+            ("Checkout tracking", "Analytics across the whole order path so drop-off points are visible after launch."),
+        ],
+        deliverables=["Buyer research summary", "Product data clean-up", "New storefront", "Trade account features",
+                      "SEO migration plan", "Ecommerce analytics setup"],
+        outcome="Fieldstone Supply has a store trade buyers can order from without calling in, a catalogue that is easier "
+                "to search, and tracking that shows where to improve next.",
+        results=[],
+    ),
+    dict(
+        slug="brightline-clinics", client="Brightline Clinics", type="Analytics overhaul",
+        colors=["#101a26", "#4aa3ff", "#f2884b"],
+        summary="One source of truth for bookings and ad spend across a group of clinic locations.",
+        services=["Marketing Analytics", "Performance Marketing"],
+        brief="Brightline Clinics runs several locations, each with its own ads, booking links and spreadsheets. Leadership "
+              "asked which locations and campaigns were bringing in patients, and nobody could answer with confidence.",
+        challenge="Bookings happened across forms, phone calls and a third-party scheduler, and every location tracked them "
+                  "differently. The new setup had to respect patient privacy while still connecting spend to bookings.",
+        approach=[
+            ("Tracking audit", "A review of every tag, form, call line and booking tool across the locations."),
+            ("Privacy-first tracking plan", "One event plan for bookings and calls that keeps patient details out of ad platforms."),
+            ("Implementation", "Server-side tagging, call tracking and booking events set up the same way at every location."),
+            ("Campaign restructure", "Search and social campaigns reorganised by location so spend lines up with bookings."),
+            ("Leadership dashboard", "A single view of spend, bookings and cost per booking by location and channel."),
+        ],
+        deliverables=["Tracking audit", "Measurement plan", "Server-side tagging", "Call tracking",
+                      "Restructured campaigns", "Location dashboard"],
+        outcome="Brightline Clinics can now see bookings by location and channel in one place, and budget decisions are "
+                "made from the dashboard rather than from each location's spreadsheet.",
+        results=[],
+    ),
+    dict(
+        slug="ridgeway-outfitters", client="Ridgeway Outfitters", type="Content & SEO",
+        colors=["#141a12", "#8fbf4a", "#f2884b"],
+        summary="A content programme that brings outdoor shoppers in through search, not just ads.",
+        services=["Growth Marketing", "Web & Ecommerce"],
+        brief="Ridgeway Outfitters sells outdoor gear online and relied almost entirely on paid ads for new customers. They "
+              "asked for a way to be found by people researching trips and gear before they were ready to buy.",
+        challenge="Big retailers own the obvious product searches. Ridgeway needed topics where real expertise would stand "
+                  "out, and a way to link that content to products without it reading like an ad.",
+        approach=[
+            ("Search research", "A map of the questions shoppers ask before a trip, grouped by activity and season."),
+            ("Content plan", "Guides, gear lists and comparisons planned around those questions and the store's own range."),
+            ("Expert content", "Articles written with the store's staff, who use the gear, and reviewed for accuracy."),
+            ("On-site improvements", "Collection pages, internal links and page speed work so content and products support each other."),
+            ("Monthly reporting", "Organic traffic, rankings and assisted sales reviewed monthly to steer the next topics."),
+        ],
+        deliverables=["Search research", "Editorial calendar", "Guides and gear lists", "Collection page updates",
+                      "Internal linking", "Monthly SEO report"],
+        outcome="Ridgeway Outfitters has a growing library of guides that brings shoppers in through search and points "
+                "them to the right products, with a monthly routine to keep it going.",
         results=[],
     ),
 ]
