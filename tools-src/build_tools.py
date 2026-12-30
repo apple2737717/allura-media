@@ -23,7 +23,7 @@ import services  # noqa: E402
 
 SITE = "https://www.alluramedia.com"   # change to the live domain before launch
 BRAND = "Allura Media"
-VERSION = "12"                          # cache-busting tag for shared CSS/JS
+VERSION = "13"                          # cache-busting tag for shared CSS/JS
 SECTIONS = services.SECTIONS
 OUT = pathlib.Path(__file__).resolve().parent.parent / "allura-media"
 TODAY = datetime.date.today().isoformat()
