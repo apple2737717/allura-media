@@ -23,7 +23,7 @@ import services  # noqa: E402
 
 SITE = "https://www.alluramedia.com"   # change to the live domain before launch
 BRAND = "Allura Media"
-VERSION = "13"                          # cache-busting tag for shared CSS/JS
+VERSION = "14"                          # cache-busting tag for shared CSS/JS
 SECTIONS = services.SECTIONS
 OUT = pathlib.Path(__file__).resolve().parent.parent / "allura-media"
 TODAY = datetime.date.today().isoformat()
@@ -34,6 +34,16 @@ CATEGORIES = ["Paid media", "Measurement", "SEO", "CRO"]
 TOOLS.sort(key=lambda t: CATEGORIES.index(t["category"]))
 
 e = html.escape
+
+
+def glue(title):
+    """Headline text that wraps by meaning: "&" stays with the word after it, product names stay whole."""
+    keep = {"CTR &amp; CPC": "CTR&nbsp;&amp;&nbsp;CPC", "Google Ads": "Google&nbsp;Ads", "Google SERP": "Google&nbsp;SERP"}
+    out = e(title)
+    for k, v in keep.items():
+        out = out.replace(k, v)
+    return out.replace("&amp; ", "&amp;&nbsp;")
+
 
 
 def header(prefix, active):
@@ -149,7 +159,7 @@ def tool_page(t):
   <section class="tool-hero">
     <div>
       <p class="cat">{e(t["category"])} tool</p>
-      <h1>{e(t["h1"])}</h1>
+      <h1>{glue(t["h1"])}</h1>
     </div>
     <div>
       <p class="lead">{e(t["lead"])}</p>
@@ -231,7 +241,7 @@ def hub():
 <main>
   <section class="page-hero photo" style="--hero-img:url('media/slide-prosales.webp')">
     <p class="page-eyebrow">Allura Media</p>
-    <h1><span class="mask"><span>Free marketing</span></span><span class="mask"><span>tools</span></span></h1>
+    <h1><span class="mask"><span>Free marketing&nbsp;tools</span></span></h1>
     <div class="sub">
       <p>{len(TOOLS)} calculators, builders and audits our team uses every day: for paid media, measurement, SEO and conversion. Free, no sign-up, and everything runs in your browser.</p>
     </div>
@@ -311,8 +321,11 @@ def section_page(s):
         ],
     }
     title = s["title"]
-    # non-breaking space keeps the "&" with the word before it, so it never wraps onto a line by itself
-    lines = [title.split(" & ")[0] + " &", title.split(" & ")[1]] if " & " in title else title.split(" ", 1)
+    # one line if it is short; otherwise the "&" starts the second line instead of hanging at the end of the first
+    if " & " in title:
+        lines = [title] if len(title) <= 16 else [title.split(" & ")[0], "&\u00a0" + title.split(" & ")[1]]
+    else:
+        lines = title.split(" ", 1)
     h1 = "".join(f'<span class="mask"><span>{e(l)}</span></span>' for l in lines)
     rows = "\n".join(
         f'      <li class="sv-row" id="{i["slug"]}"><span class="n">{s["num"]}.{n:02d}</span><h3>{e(i["name"])}</h3><p>{e(i["blurb"])}</p>'

@@ -133,13 +133,14 @@ footer.site-foot {
 }
 .page-eyebrow::before { content: ""; width: 36px; height: 1px; background: #f2884b; }
 .page-hero.photo h1, .blog-hero.photo h1 {
-  max-width: 14ch; font-size: clamp(44px, 6vw, 104px); font-weight: 400; line-height: 1; letter-spacing: -.04em;
+  max-width: 20ch; font-size: clamp(56px, 6vw, 104px); font-weight: 400; line-height: 1; letter-spacing: -.04em; text-wrap: balance;
 }
+@media (max-width: 720px) { .page-hero.photo h1, .blog-hero.photo h1 { font-size: min((100vw - 2 * var(--gutter)) / 7.4, 60px); } }   /* phones: sized to the window, so names fit in one or two full lines */
 .page-hero.photo .sub, .blog-hero.photo .sub {
   margin-top: clamp(18px, 3vh, 28px); display: flex; justify-content: space-between; align-items: flex-end;
   gap: 16px var(--gap); flex-wrap: wrap; color: rgba(255,255,255,.8);
 }
-.page-hero.photo .sub p, .blog-hero.photo .sub p { max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; }
+.page-hero.photo .sub p, .blog-hero.photo .sub p { text-wrap: pretty; max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; }
 /* every hero starts its content at the same height (matches the home page): label, then heading, then intro */
 .page-hero.photo, .blog-hero.photo {
   min-height: min(56vh, 540px); justify-content: flex-start;

@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="brand/icon/favicon-32.png">
 <link rel="apple-touch-icon" href="brand/icon/apple-touch-icon.png">
 <meta name="theme-color" content="#171717">
-<link rel="stylesheet" href="menu.css?v=13">
+<link rel="stylesheet" href="menu.css?v=14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -122,14 +122,20 @@
   .sec-label::before { content: ""; width: 28px; height: 1px; background: #f2884b; flex: none; }
   .hero h1 {
     margin-top: clamp(18px, 3vh, 28px);
-    font-size: clamp(38px, min(6vw + 8px, 11.5vh), 112px); font-weight: 400; line-height: 1; letter-spacing: -.04em; max-width: 12.8em; text-wrap: balance;
+    font-size: clamp(30px, min(6.4vw, 11.5vh), 112px); font-weight: 400; line-height: 1.02; letter-spacing: -.04em;
+  }
+  /* the lines break by meaning, never mid-phrase; the text size follows the window so each line always fits */
+  .hero h1 .l { display: block; white-space: nowrap; }
+  @media (max-width: 1023px) and (orientation: portrait) {   /* upright phones and tablets: bigger text, long headline on three lines */
+    .hero h1 { font-size: min((100vw - 2 * var(--gutter)) / 8.7, 10vh, 68px); }
+    .hero h1 .l3 { display: block; }
   }
   /* the key phrase in the headline picks up the orange from the Allura Media logo */
   .hero h1 em { font-style: normal; color: #f2884b; }
   /* headline + subheading share one reserved height (the tallest slide); the text starts at the top of it,
      so the headline always sits in the same place, the subheading follows it directly and the buttons never move */
   .hero-text { display: flex; flex-direction: column; justify-content: flex-start; }
-  .hero-sub { margin-top: clamp(18px, 3vh, 28px); max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: rgba(255,255,255,.8); }
+  .hero-sub { margin-top: clamp(18px, 3vh, 28px); max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: rgba(255,255,255,.8); text-wrap: pretty; }
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(26px, 4.5vh, 40px); }
   .btn-ghost {
     display: inline-flex; align-items: center; padding: 16px 28px; border-radius: 999px; font-size: 16px;
@@ -137,6 +143,7 @@
   }
   .btn-ghost:hover { background: #fff; color: #000; border-color: #fff; }
 
+  @media (max-width: 389px) { .hero .hero-ctas a { padding: 15px 18px; font-size: 15px; } }   /* small phones: both buttons stay on one row */
   /* services index along the bottom: five equal columns under one rule */
   .hero-strip { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.28); }
   .hero-strip li + li { border-left: 1px solid rgba(255,255,255,.14); }
@@ -491,7 +498,7 @@
       <div class="hero-copy">
         <p class="hero-eyebrow">Allura Media</p>
         <div class="hero-text">
-        <h1>Agentic marketing &amp; <em>automation</em>, built to grow.</h1>
+        <h1><span class="l">Agentic marketing</span> <span class="l">&amp; <em>automation</em>, <span class="l3">built to grow.</span></span></h1>
         <p class="hero-sub">AI agents and workflow automation that take the repetitive work off your team, with a person approving what goes live.</p>
         </div>
         <div class="hero-ctas">
@@ -617,7 +624,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="menu.js?v=13"></script>
+<script src="menu.js?v=14"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 
@@ -670,16 +677,17 @@ gsap.timeline({ defaults: { ease: "expo.out", duration: 1.4 } })
 // Hovering an item shows its photo and pauses; leaving resumes. Pauses while the tab is hidden.
 (() => {
   const SLIDE_MS = 8000;   // long enough to read a headline plus a two-line subheading
+  // Headline lines are set by hand (.l = one line, .l3 = drops to a third line on upright phones and tablets)
   const HERO_COPY = [
-    ["Agentic marketing &amp; <em>automation</em>, built to grow.",
+    ['<span class="l">Agentic marketing</span> <span class="l">&amp; <em>automation</em>, <span class="l3">built to grow.</span></span>',
      "AI agents and workflow automation that take the repetitive work off your team, with a person approving what goes live."],
-    ["Paid media that answers to <em>revenue</em>.",
+    ['<span class="l">Paid media that</span> <span class="l">answers to <em>revenue</em>.</span>',
      "Google, Meta and LinkedIn ads planned around your margins, with every budget decision tied to profit, not platform clicks."],
-    ["Get found in Google and in <em>AI</em> answers.",
+    ['<span class="l">Get found in Google</span> <span class="l">and in <em>AI</em> answers.</span>',
      "SEO and AI search visibility (AEO &amp; GEO), content, and email marketing for organic growth that compounds."],
-    ["Sites and stores built to <em>convert</em>.",
+    ['<span class="l">Sites and stores</span> <span class="l">built to <em>convert</em>.</span>',
      "Fast websites, Shopify and WordPress builds and landing pages your team can update without a developer."],
-    ["Marketing numbers you can <em>trust</em>.",
+    ['<span class="l">Marketing numbers</span> <span class="l">you can <em>trust</em>.</span>',
      "GA4, conversion tracking and attribution that show which channels actually drive revenue."],
   ];
   const title = document.querySelector(".hero h1");
