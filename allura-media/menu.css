@@ -1,13 +1,14 @@
 /* ---------- Side padding (every page) ----------
-   Same spacing as the Allura Events site. --edge: navbar and logo, 3.6% of the window (20px on phones, 56px at most).
-   --gutter: page content and footer, 7.8% of the window on desktop, easing back to --edge on phones,
-   and never wider than a centred 1440px column on large screens. */
+   Same spacing as allura-events-site.netlify.app. --edge: navbar and logo, 3.6% of the window (20px on phones, 56px at most).
+   --gutter: page content and footer. Same line as the logo, and never wider than a centred 1440px column on large screens. */
 :root {
   --edge: clamp(20px, 3.6vw, 56px);
-  --gutter: max(var(--edge), min(7.8vw, 13.5vw - 60px), (100vw - 1440px) / 2);
+  --gutter: max(var(--edge), (100vw - 1440px) / 2);
   --gap: clamp(20px, 4vw, 72px);                       /* space between side-by-side blocks */
-  --hero-top: calc(70px + clamp(36px, 22vh - 110px, 140px));   /* navbar + breathing room; shrinks on short windows */
+  --short: max(28px, 30vh - 130px);                    /* only takes over on windows under about 720px tall */
+  --hero-top: calc(70px + min(clamp(80px, 12vh, 140px), var(--short)));   /* navbar + breathing room */
 }
+@media (max-width: 720px) { :root { --hero-top: calc(70px + min(72px, var(--short))); } }
 
 /* Navbar dropdowns (see menu.js): a compact list under the link, above the fixed header. */
 .menu-caret {

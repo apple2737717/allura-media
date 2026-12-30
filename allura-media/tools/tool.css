@@ -15,7 +15,7 @@
   display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em;
   background: rgba(242,136,75,.16); color: #f2884b;
 }
-.tool-hero h1 { margin-top: 18px; font-size: clamp(44px, 5.4vw, 96px); font-weight: 400; letter-spacing: -.05em; line-height: .98; text-wrap: balance; max-width: 14ch; }
+.tool-hero h1 { margin-top: 18px; font-size: clamp(44px, 5.4vw, 96px); font-weight: 400; letter-spacing: -.05em; line-height: .95; text-wrap: balance; max-width: 14ch; }
 @media (max-width: 900px) { .tool-hero h1 { font-size: min((100vw - 2 * var(--gutter)) / 7.4, 60px); } }   /* phones: sized to the window */
 .tool-hero .lead { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: rgba(255,255,255,.8); max-width: 46ch; text-wrap: pretty; }
 .tool-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; }

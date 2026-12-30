@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="brand/icon/favicon-32.png">
 <link rel="apple-touch-icon" href="brand/icon/apple-touch-icon.png">
 <meta name="theme-color" content="#171717">
-<link rel="stylesheet" href="menu.css?v=14">
+<link rel="stylesheet" href="menu.css?v=15">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -122,7 +122,7 @@
   .sec-label::before { content: ""; width: 28px; height: 1px; background: #f2884b; flex: none; }
   .hero h1 {
     margin-top: clamp(18px, 3vh, 28px);
-    font-size: clamp(30px, min(6.4vw, 11.5vh), 112px); font-weight: 400; line-height: 1.02; letter-spacing: -.04em;
+    font-size: clamp(30px, min(6vw, 11.5vh), 104px); font-weight: 400; line-height: 1; letter-spacing: -.04em;
   }
   /* the lines break by meaning, never mid-phrase; the text size follows the window so each line always fits */
   .hero h1 .l { display: block; white-space: nowrap; }
@@ -263,7 +263,7 @@
 
   /* ---------- Quote ---------- */
   .quote { padding: clamp(90px, 16vh, 200px) var(--gutter); background: var(--light-bg); color: var(--light-fg); }
-  .quote figure { max-width: 1280px; margin: 0; }   /* starts at the same left edge as every other section */
+  .quote figure { max-width: 1100px; margin: 0 auto; }
   .quote .sec-label { color: rgba(0,0,0,.55); margin-bottom: 28px; }
   .quote blockquote { position: relative; }
   .quote blockquote::before {
@@ -348,7 +348,7 @@
   }
   @media (min-width: 1024px) {
     section.works-section { padding: 120px var(--gutter); }
-    .works .item, .works .item:first-child { width: 100%; max-height: max(560px, 86vh); }   /* a card is never taller than the window */
+    .works .item, .works .item:first-child { width: 100%; max-height: max(560px, 96vh); }   /* a card is never taller than the window */
     .works-section .works-heading { font-size: 20px; font-weight: 300; letter-spacing: -.02em; line-height: 24px; margin-bottom: 30px; }
     .works-section .works-heading a { font-size: 20px; font-weight: 300; text-decoration: none; }
     .works { column-gap: 20px; row-gap: 20px; }
@@ -624,7 +624,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="menu.js?v=14"></script>
+<script src="menu.js?v=15"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 

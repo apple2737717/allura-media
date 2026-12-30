@@ -9,7 +9,7 @@
 /* ---------- Hero ---------- */
 .sv-hero { position: relative; overflow: hidden; padding: calc(70px + clamp(48px, 8vh, 88px)) var(--gutter) clamp(40px, 7vh, 72px); }   /* 70px navbar + breathing room */
 .sv-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 5vw, 96px); align-items: start; }   /* title and description both start at the top */
-.sv-hero h1 { font-size: min(5.1vw, 86px); font-weight: 400; letter-spacing: -.05em; line-height: .95; }   /* small enough that each title line stays on one line */
+.sv-hero h1 { font-size: min(5.2vw, 88px); font-weight: 400; letter-spacing: -.05em; line-height: .92; }   /* small enough that each title line stays on one line */
 @media (max-width: 900px) { .sv-hero h1 { font-size: min((100vw - 2 * var(--gutter)) / 8.4, 68px); } }
 .sv-hero h1 .mask { display: block; overflow: hidden; padding-bottom: .06em; }
 .sv-hero h1 .mask > span { display: block; }
