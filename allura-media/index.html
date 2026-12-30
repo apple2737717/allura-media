@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="brand/icon/favicon-32.png">
 <link rel="apple-touch-icon" href="brand/icon/apple-touch-icon.png">
 <meta name="theme-color" content="#171717">
-<link rel="stylesheet" href="menu.css?v=11">
+<link rel="stylesheet" href="menu.css?v=12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -19,8 +19,7 @@
     --light-bg: #f2f0ec;
     --light-fg: #0b0b0b;
     --accent: #c9a7ff;
-    --edge: clamp(20px, 3.6vw, 56px);   /* navbar/logo distance from the window edge */
-  --gutter: max(var(--edge), calc((100vw - 1440px) / 2));   /* page content: same as --edge, but never wider than a centred 1440px column */
+    /* --edge and --gutter (side padding) are set once for every page in menu.css */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html.lenis, html.lenis body { height: auto; }
@@ -43,7 +42,6 @@
   header nav a { opacity: .9; }
   header nav a.active { text-decoration: underline; text-underline-offset: 3px; }
   header .cta { justify-self: end; }
-  @media (max-width: 720px) { header nav { display: none; } header { grid-template-columns: 1fr 1fr; } }
   header nav a, header .cta { position: relative; }
   header nav a::after, header .cta::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor;
@@ -109,11 +107,11 @@
   }
   .hero-inner {
     position: relative; z-index: 2; min-height: 100vh; min-height: 100svh;
-    padding: calc(70px + clamp(80px, 12vh, 140px)) var(--gutter) 96px;   /* same start position as the other pages' heroes */
-    display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
+    padding: var(--hero-top) var(--gutter) 88px;   /* same start position as the other pages' heroes; bottom room for the scroll pill */
+    display: flex; flex-direction: column; justify-content: space-between; gap: clamp(20px, 4vh, 48px);
     visibility: hidden;
   }
-  .hero-copy { max-width: 820px; }
+  .hero-copy { max-width: min(100%, 1400px); }
   .hero-eyebrow {
     display: flex; align-items: center; gap: 14px;
     font-size: 13px; text-transform: uppercase; letter-spacing: .16em; color: rgba(255,255,255,.75);
@@ -124,11 +122,10 @@
   .sec-label::before { content: ""; width: 28px; height: 1px; background: #f2884b; flex: none; }
   .hero h1 {
     margin-top: clamp(18px, 3vh, 28px);
-    font-size: clamp(44px, 6vw, 104px); font-weight: 400; line-height: 1; letter-spacing: -.04em;
+    font-size: clamp(38px, min(6vw + 8px, 11.5vh), 112px); font-weight: 400; line-height: 1; letter-spacing: -.04em; max-width: 12.8em; text-wrap: balance;
   }
   /* the key phrase in the headline picks up the orange from the Allura Media logo */
   .hero h1 em { font-style: normal; color: #f2884b; }
-  @media (max-width: 720px) { .hero-inner { padding-top: calc(70px + 72px); } }   /* phones: same start as the other pages */
   /* headline + subheading share one reserved height (the tallest slide); the text starts at the top of it,
      so the headline always sits in the same place, the subheading follows it directly and the buttons never move */
   .hero-text { display: flex; flex-direction: column; justify-content: flex-start; }
@@ -175,13 +172,18 @@
   @media (max-width: 900px) {
     .hero { background-position: 65% 40%; }
     .hero::before { background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.72) 50%, rgba(0,0,0,.9) 100%); }
-    .hero-strip { grid-template-columns: 1fr 1fr; }
+    /* phones and tablets: one row of five numbers; the name of the service on screen sits underneath */
+    .hero-strip a, .hero-strip li:first-child a { padding: 14px 8px 40px 0; }
     .hero-strip li + li { border-left: 0; }
-    .hero-strip li { border-bottom: 1px solid rgba(255,255,255,.14); }
-    .hero-strip a, .hero-strip li:first-child a { padding: 14px 12px 14px 0; }
     .hero-strip li:not(:first-child)::before { left: 0; }
-    .hero-strip li.is-active strong { transform: scale(1.1); }
+    .hero-strip strong, .hero-strip li.is-active strong {
+      position: absolute; left: calc(-100% * var(--i)); bottom: 8px; width: 500%; max-width: none;
+      font-size: 17px; opacity: 0; pointer-events: none; transform: none; transition: opacity .4s;
+    }
+    .hero-strip li.is-active strong { opacity: 1; }
   }
+  /* windows too short for the whole hero (phones on their side, very small phones): no floating pill over the text */
+  @media (max-height: 620px) { .scroll-cue { display: none; } .hero-inner { padding-bottom: 28px; } }
   .btn-primary {
     display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; font-size: 16px;
     background: #fff; color: #000; transition: transform .6s cubic-bezier(.19, 1, .22, 1);
@@ -254,7 +256,7 @@
 
   /* ---------- Quote ---------- */
   .quote { padding: clamp(90px, 16vh, 200px) var(--gutter); background: var(--light-bg); color: var(--light-fg); }
-  .quote figure { max-width: 1100px; margin: 0 auto; }
+  .quote figure { max-width: 1280px; margin: 0; }   /* starts at the same left edge as every other section */
   .quote .sec-label { color: rgba(0,0,0,.55); margin-bottom: 28px; }
   .quote blockquote { position: relative; }
   .quote blockquote::before {
@@ -321,13 +323,13 @@
   @media (max-width: 1023px) {
     section.works-section { padding: 72px 0 75px; }
     .works-section .works-heading {
-      align-items: flex-end; padding: 0 10px; margin-bottom: 10px;
+      align-items: flex-end; margin-bottom: 10px;
       font-size: 16px; font-weight: 400; letter-spacing: -.016em; line-height: 1.1;
     }
     .works-section .works-heading a { font-size: 16px; text-decoration: none; }
     .works {
       display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory; scroll-padding-left: 10px; padding: 0 10px;
+      scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); padding: 0 var(--gutter);
       scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .works::-webkit-scrollbar { display: none; }
@@ -338,14 +340,15 @@
     .works .client { bottom: 35px; font-size: 15px; font-weight: 500; letter-spacing: .02em; }
   }
   @media (min-width: 1024px) {
-    section.works-section { padding: 120px max(40px, var(--gutter)); }
+    section.works-section { padding: 120px var(--gutter); }
+    .works .item, .works .item:first-child { width: 100%; max-height: max(560px, 86vh); }   /* a card is never taller than the window */
     .works-section .works-heading { font-size: 20px; font-weight: 300; letter-spacing: -.02em; line-height: 24px; margin-bottom: 30px; }
     .works-section .works-heading a { font-size: 20px; font-weight: 300; text-decoration: none; }
     .works { column-gap: 20px; row-gap: 20px; }
   }
 
   /* ---------- Services ---------- */
-  .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gutter); margin-bottom: clamp(48px, 9vh, 120px); flex-wrap: wrap; }
+  .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px var(--gap); margin-bottom: clamp(48px, 9vh, 120px); flex-wrap: wrap; }
   .services-head h2 { font-size: clamp(44px, 7vw, 120px); font-weight: 400; letter-spacing: -.045em; line-height: .9; }
   .services-head h2 .mask { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.1em; }
   .services-head h2 .mask > span { display: block; }
@@ -398,7 +401,7 @@
     background: var(--light-bg); color: var(--light-fg);
   }
   .partners .sec-label { color: rgba(11,11,11,.6); }
-  .partners-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px var(--gutter); padding: 0 var(--gutter); margin-bottom: clamp(28px, 4.5vh, 44px); flex-wrap: wrap; }
+  .partners-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px var(--gap); padding: 0 var(--gutter); margin-bottom: clamp(28px, 4.5vh, 44px); flex-wrap: wrap; }
   .partners-kicker { margin-bottom: 14px; }
   .partners-head h2 { font-size: clamp(30px, 3.6vw, 56px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
   .partners-head p { max-width: 36ch; font-size: 15px; line-height: 1.45; color: rgba(11,11,11,.62); }
@@ -421,7 +424,7 @@
   footer .logo { margin-top: 0; }
   /* case studies heading: same label + title format as "Trusted by / Our clients" */
   .works-section .works-heading {
-    flex-wrap: wrap; gap: 16px var(--gutter); margin-bottom: clamp(28px, 4.5vh, 44px);
+    flex-wrap: wrap; gap: 16px var(--gap); margin-bottom: clamp(28px, 4.5vh, 44px);
     font-size: inherit; font-weight: 400; letter-spacing: normal; line-height: 1;
   }
   .works-heading .works-kicker { margin-bottom: 14px; }
@@ -614,7 +617,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="menu.js?v=11"></script>
+<script src="menu.js?v=12"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 
@@ -643,7 +646,7 @@ document.fonts.ready.then(() => { fitLogos(); ScrollTrigger.refresh(); });
 addEventListener("resize", fitLogos);
 
 // ---- Lenis smooth scroll driven by GSAP's ticker ----
-const lenis = new Lenis({ lerp: 0.1 });
+const lenis = window.lenis = new Lenis({ lerp: 0.1 });
 lenis.on("scroll", ScrollTrigger.update);
 gsap.ticker.add(t => lenis.raf(t * 1000));
 gsap.ticker.lagSmoothing(0);
@@ -654,8 +657,8 @@ document.querySelectorAll("a[data-scroll]").forEach(a => a.addEventListener("cli
 
 // ---- Hero intro: copy rises in line by line, then the services strip ----
 const heroInner = document.getElementById("heroInner");
-document.getElementById("heroServices").innerHTML = ALLURA.services.map(g => `
-  <li><a href="services/${g.page}.html"><span class="n">${g.num}</span><strong>${g.title}</strong></a></li>`).join("");
+document.getElementById("heroServices").innerHTML = ALLURA.services.map((g, i) => `
+  <li style="--i:${i}"><a href="services/${g.page}.html"><span class="n">${g.num}</span><strong>${g.title}</strong></a></li>`).join("");
 gsap.set(heroInner, { autoAlpha: 1 });
 gsap.timeline({ defaults: { ease: "expo.out", duration: 1.4 } })
   .from([".hero-eyebrow", ".hero h1", ".hero-sub", ".hero-ctas"], { opacity: 0, y: 28, stagger: .1, clearProps: "opacity,transform" }, .15)
@@ -694,6 +697,7 @@ gsap.timeline({ defaults: { ease: "expo.out", duration: 1.4 } })
     textBox.style.minHeight = h + "px";
   };
   lockHeights();
+  document.fonts.ready.then(lockHeights);   // the web font changes how the lines wrap
   let resizeTimer;
   addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(lockHeights, 150); });
 

@@ -8,6 +8,7 @@ The page frame (fonts, navbar, logo, footer, scripts) is taken from allura-media
 import html, json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from build_tools import VERSION  # one cache tag for every page
 from cases import CASES
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "allura-media"
@@ -24,7 +25,7 @@ def frame():
                             '<a class="active" href="case-studies.html">Case studies</a>')
     footer = src[src.index('<footer class="site-foot">'):src.index("</footer>") + len("</footer>")]
     libs = src[src.index('<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap'):src.index('<script src="site.js')]
-    libs += '<script src="site.js?v=10"></script>'
+    libs += f'<script src="site.js?v={VERSION}"></script>'
     return head_links, header, footer, libs
 
 
@@ -192,7 +193,7 @@ def detail(c, nxt, parts):
 
 {footer}
 
-<script src="menu.js?v=10"></script>
+<script src="menu.js?v={VERSION}"></script>
 {libs}
 <script>
 gsap.utils.toArray(".case-block, .case-next").forEach(el =>

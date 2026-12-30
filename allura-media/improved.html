@@ -6,7 +6,7 @@
 <title>Allura Media — Creative, content &amp; performance</title>
 <meta name="description" content="Strategy, creative, content and performance marketing. Allura Media connects your brand story to the channels that help your business grow.">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="stylesheet" href="menu.css?v=11">
+<link rel="stylesheet" href="menu.css?v=12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +17,7 @@
     --light-bg: #f2f0ec;
     --light-fg: #0b0b0b;
     --accent: #c9a7ff;
-    --gutter: clamp(16px, 2.2vw, 32px);
+    /* --edge and --gutter (side padding) are set once for every page in menu.css */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html.lenis, html.lenis body { height: auto; }
@@ -41,7 +41,6 @@
   header nav a.active { text-decoration: underline; text-underline-offset: 3px; }
   header .cta { justify-self: end; }
   header .mini-logo { opacity: 0; font-weight: 500; letter-spacing: -.02em; }
-  @media (max-width: 720px) { header nav { display: none; } header { grid-template-columns: 1fr 1fr; } }
   header nav a, header .cta { position: relative; }
   header nav a::after, header .cta::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor;
@@ -474,7 +473,7 @@
   <div class="logo" aria-label="Allura Media" id="footLogo">Allura Media<sup>®</sup></div>
 </footer>
 
-<script src="menu.js?v=11"></script>
+<script src="menu.js?v=12"></script>
 <script src="homepage.js?v=1"></script>
 </body>
 </html>

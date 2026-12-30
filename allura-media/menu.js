@@ -124,6 +124,69 @@ const SITE_BASE = new URL(".", document.currentScript.src).href;
   }, { passive: true });
 })();
 
+// Phone and tablet menu: a button in the navbar opens the same links full screen (styles in menu.css)
+(() => {
+  const header = document.querySelector("body > header"), nav = header && header.querySelector("nav");
+  if (!nav) return;
+  const chevron = '<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
+  const subs = {
+    services: [window.ALLURA.services.map(s => [s.title, `services/${s.page}.html`]), ["View all services", "services.html"]],
+    tools: [window.ALLURA.tools.map(t => [t.name, `tools/${t.slug}.html`]), ["See all tools", "tools.html"]]
+  };
+  const menu = document.createElement("nav");
+  menu.className = "mobile-menu";
+  menu.id = "mobileMenu";
+  menu.setAttribute("aria-label", "Menu");
+  menu.setAttribute("data-lenis-prevent", "");   // the page's smooth scrolling leaves this panel alone
+  nav.querySelectorAll("a").forEach(a => {
+    const sub = subs[a.dataset.menu], active = a.classList.contains("active");
+    if (!sub) {
+      const link = document.createElement("a");
+      link.href = a.getAttribute("href");
+      link.textContent = a.textContent;
+      if (a.hasAttribute("data-scroll")) link.setAttribute("data-scroll", "");
+      link.classList.toggle("active", active);
+      menu.append(link);
+      return;
+    }
+    const d = document.createElement("details");
+    d.innerHTML = `<summary${active ? ' class="active"' : ""}>${a.firstChild.textContent.trim()}${chevron}</summary><div class="sub">` +
+      sub[0].map(([name, href]) => `<a href="${SITE_BASE}${href}">${name}</a>`).join("") +
+      `<a class="all" href="${SITE_BASE}${sub[1][1]}">${sub[1][0]} →</a></div>`;
+    menu.append(d);
+  });
+  const cta = header.querySelector(".cta");
+  if (cta) {
+    const talk = document.createElement("a");
+    talk.className = "talk";
+    talk.href = cta.getAttribute("href");
+    if (cta.hasAttribute("data-scroll")) talk.setAttribute("data-scroll", "");
+    talk.textContent = cta.textContent;
+    menu.append(talk);
+  }
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "nav-toggle";
+  btn.setAttribute("aria-controls", menu.id);
+  btn.innerHTML = "<i></i><i></i>";
+  header.append(btn);
+  header.after(menu);
+
+  const set = open => {
+    menu.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.documentElement.classList.toggle("menu-locked", open);
+    if (window.lenis) window.lenis[open ? "stop" : "start"]();
+  };
+  set(false);
+  btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+  // capture: unlock the page before a link's own smooth scroll starts
+  menu.addEventListener("click", e => { if (e.target.closest("a")) set(false); }, true);
+  addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("is-open")) { set(false); btn.focus(); } });
+  matchMedia("(min-width: 861px)").addEventListener("change", e => { if (e.matches) set(false); });
+})();
+
 // Logo: use the white-wordmark version whenever the section behind it is dark
 (() => {
   const logo = document.querySelector(".site-logo");

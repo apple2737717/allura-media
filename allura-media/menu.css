@@ -1,3 +1,13 @@
+/* ---------- Side padding (every page) ----------
+   One value for the navbar, logo, page content and footer, so their left and right edges always line up:
+   20px on phones, 3.6% of the window up to about 2000px wide, then a centred 1920px column on very large screens. */
+:root {
+  --edge: max(20px, 3.6vw, calc((100vw - 1920px) / 2));
+  --gutter: var(--edge);
+  --gap: clamp(20px, 4vw, 72px);                       /* space between side-by-side blocks */
+  --hero-top: calc(70px + clamp(36px, 22vh - 110px, 140px));   /* navbar + breathing room; shrinks on short windows */
+}
+
 /* Navbar dropdowns (see menu.js): a compact list under the link, above the fixed header. */
 .menu-caret {
   display: inline-flex; align-items: center; margin-left: 6px; line-height: 1; vertical-align: middle;
@@ -36,7 +46,6 @@
 .dropdown .dropdown-all span { transition: transform .4s cubic-bezier(.19, 1, .22, 1); }
 .dropdown .dropdown-all:hover { background: #393939; }
 .dropdown .dropdown-all:hover span { transform: translateX(4px); }
-@media (max-width: 720px) { .dropdown { display: none; } }
 @media (prefers-reduced-motion: reduce) { .dropdown { transition: none; } }
 
 /* Allura Media logo, top left on every page. It sits outside the header (which uses mix-blend-mode)
@@ -45,7 +54,7 @@
 .site-logo img { display: block; height: 100%; width: auto; }
 .site-logo .on-dark, .site-logo.on-dark-bg .on-light { display: none; }
 .site-logo.on-dark-bg .on-dark { display: block; }
-@media (max-width: 720px) { .site-logo { height: 30px; top: 20px; } }
+@media (max-width: 860px) { .site-logo { height: 32px; top: 19px; } }
 
 /* Navbar: a dark frosted bar instead of the colour-inverting blend, so the links read clearly over photos,
    dark sections and light sections alike. Larger text and full-white links for visibility. */
@@ -127,16 +136,16 @@ footer.site-foot {
 }
 .page-hero.photo .sub, .blog-hero.photo .sub {
   margin-top: clamp(18px, 3vh, 28px); display: flex; justify-content: space-between; align-items: flex-end;
-  gap: 16px var(--gutter, 24px); flex-wrap: wrap; color: rgba(255,255,255,.8);
+  gap: 16px var(--gap); flex-wrap: wrap; color: rgba(255,255,255,.8);
 }
 .page-hero.photo .sub p, .blog-hero.photo .sub p { max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; }
 /* every hero starts its content at the same height (matches the home page): label, then heading, then intro */
 .page-hero.photo, .blog-hero.photo {
   min-height: min(56vh, 540px); justify-content: flex-start;
-  padding-top: calc(70px + clamp(80px, 12vh, 140px));
+  padding-top: var(--hero-top);
 }
 @media (max-width: 720px) {
-  .page-hero.photo, .blog-hero.photo { min-height: 0; padding-top: calc(70px + 72px); }
+  .page-hero.photo, .blog-hero.photo { min-height: 0; }
   .page-hero.photo::before, .blog-hero.photo::before { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.75) 55%, rgba(0,0,0,.92) 100%); }
 }
 
@@ -214,3 +223,44 @@ body .tool-card small, body .case-type {
   font-size: 11px; letter-spacing: .08em; background: rgba(242,136,75,.16); color: #f2884b;
 }
 body .tone-light .tool-card small, body .tone-light .case-type { background: rgba(224,90,23,.1); color: #e05a17; }
+
+/* ---------- Phone and tablet menu (built by menu.js) ----------
+   Up to 860px wide the navbar links move into a full-screen menu opened by the button on the right. */
+.nav-toggle, .mobile-menu { display: none; }
+@media (max-width: 860px) {
+  body > header nav, body > header.site nav, .dropdown { display: none; }
+  body > header, body > header.site { grid-template-columns: 1fr auto auto; gap: 10px; }
+  .nav-toggle {
+    display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0;
+    background: none; border: 0; color: #fff; cursor: pointer; border-radius: 50%;
+  }
+  .nav-toggle:focus-visible { outline: 2px solid #f2884b; }
+  .nav-toggle i { grid-area: 1 / 1; width: 22px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .35s cubic-bezier(.19, 1, .22, 1); }
+  .nav-toggle i:first-child { transform: translateY(-4px); }
+  .nav-toggle i:last-child { transform: translateY(4px); }
+  .nav-toggle[aria-expanded="true"] i:first-child { transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] i:last-child { transform: rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed; inset: 70px 0 0; z-index: 19; display: block; overflow-y: auto; overscroll-behavior: contain;
+    padding: 12px var(--gutter) 40px; background: #171717; color: #fff; font-family: "Outfit", system-ui, sans-serif;
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity .25s, transform .4s cubic-bezier(.19, 1, .22, 1), visibility 0s .4s;
+  }
+  .mobile-menu.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .25s, transform .4s cubic-bezier(.19, 1, .22, 1), visibility 0s; }
+  .mobile-menu > a, .mobile-menu summary {
+    display: flex; justify-content: space-between; align-items: center; padding: 18px 0; cursor: pointer; list-style: none;
+    border-bottom: 1px solid rgba(255,255,255,.12); font-size: 24px; letter-spacing: -.02em;
+  }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu .active { color: #f2884b; }
+  .mobile-menu summary svg { width: 14px; height: 9px; color: #f2884b; transition: transform .35s; }
+  .mobile-menu details[open] summary svg { transform: rotate(180deg); }
+  .mobile-menu .sub { padding: 8px 0 14px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .mobile-menu .sub a { display: block; padding: 11px 0; font-size: 16.5px; color: rgba(255,255,255,.8); }
+  .mobile-menu .sub a.all { color: #f2884b; }
+  .mobile-menu > a.talk { justify-content: center; margin-top: 24px; padding: 16px; border: 0; border-radius: 999px; background: #f2884b; color: #111; font-size: 17px; letter-spacing: 0; }
+  html.menu-locked, html.menu-locked body { overflow: hidden; }
+}
+@media (max-width: 380px) { body > header .cta { display: none; } }   /* it is in the menu instead */
+@media (prefers-reduced-motion: reduce) { .mobile-menu, .nav-toggle i { transition: none; } }

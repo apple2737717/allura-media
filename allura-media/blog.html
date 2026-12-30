@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="brand/icon/favicon-32.png">
 <link rel="apple-touch-icon" href="brand/icon/apple-touch-icon.png">
 <meta name="theme-color" content="#171717">
-<link rel="stylesheet" href="menu.css?v=11">
+<link rel="stylesheet" href="menu.css?v=12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -18,8 +18,7 @@
     --muted: rgba(255,255,255,.55);
     --light-bg: #f2f0ec;
     --light-fg: #0b0b0b;
-    --edge: clamp(20px, 3.6vw, 56px);   /* navbar/logo distance from the window edge */
-  --gutter: max(var(--edge), calc((100vw - 1440px) / 2));   /* page content: same as --edge, but never wider than a centred 1440px column */
+    /* --edge and --gutter (side padding) are set once for every page in menu.css */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html.lenis, html.lenis body { height: auto; }
@@ -50,14 +49,13 @@
   }
   header.site nav a:hover::after, header.site .cta:hover::after { transform: scaleX(1); transform-origin: left; }
   header.site nav a.active::after { transform: scaleX(1); }
-  @media (max-width: 720px) { header.site nav { display: none; } header.site { grid-template-columns: 1fr 1fr; } }
 
   /* ---------- Page hero ---------- */
   .blog-hero { padding: clamp(120px, 22vh, 220px) var(--gutter) clamp(48px, 8vh, 96px); }
   .blog-hero h1 { font-size: clamp(64px, 13vw, 220px); font-weight: 400; letter-spacing: -.055em; line-height: .86; }
   .mask { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.1em; }
   .mask > span { display: block; }
-  .blog-hero .sub { display: flex; justify-content: space-between; gap: var(--gutter); margin-top: 32px; flex-wrap: wrap; font-size: 16px; color: var(--muted); }
+  .blog-hero .sub { display: flex; justify-content: space-between; gap: 16px var(--gap); margin-top: 32px; flex-wrap: wrap; font-size: 16px; color: var(--muted); }
   .blog-hero .sub p { max-width: 40ch; line-height: 1.4; }
 
   /* ---------- Post list ---------- */
@@ -151,7 +149,8 @@
   .article .pager a:only-child { grid-column: 1 / -1; }
   @media (max-width: 600px) {
     .article .pager { grid-template-columns: 1fr; } .article .pager .next { grid-column: auto; }
-    .article .meta::after { display: none; }
+    .article .meta { gap: 10px; font-size: 11.5px; letter-spacing: .1em; white-space: nowrap; }
+    .article .meta::before, .article .meta::after { width: 18px; }
   }
 
   /* ---------- Footer (same as home) ---------- */
@@ -222,7 +221,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="menu.js?v=11"></script>
+<script src="menu.js?v=12"></script>
 <script>
 // Posts from alluraglobal.com/newsevents, newest first.
 const POSTS = [

@@ -21,9 +21,9 @@
 <meta name="twitter:description" content="Free ROAS calculator. Enter ad revenue, ad spend and gross margin to get your return on ad spend, break-even ROAS and profit after ad costs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=11">
-<link rel="stylesheet" href="../menu.css?v=11">
-<link rel="stylesheet" href="../tools/tool.css?v=11">
+<link rel="stylesheet" href="../site.css?v=12">
+<link rel="stylesheet" href="../menu.css?v=12">
+<link rel="stylesheet" href="../tools/tool.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -238,7 +238,7 @@
   <div class="foot-bar"><span>© <span data-year>2026</span> Allura Media. All rights reserved.</span><a href="https://www.alluraglobal.com/" target="_blank" rel="noopener">An Allura Global company <span class="arr">↗</span></a></div>
 </footer>
 
-<script src="tool-common.js?v=11"></script>
+<script src="tool-common.js?v=12"></script>
 <script>
 bind(["rev", "spend", "margin"], () => {
   const rev = num("rev"), spend = num("spend"), m = num("margin") / 100;
@@ -252,11 +252,11 @@ bind(["rev", "spend", "margin"], () => {
   else verdict("verdict", "bad", `Losing money on ads: at a ${pct(m * 100)} margin you need at least ${times(be)} to break even.`);
 });
 </script>
-<script src="../menu.js?v=11"></script>
+<script src="../menu.js?v=12"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="../site.js?v=11"></script>
+<script src="../site.js?v=12"></script>
 
 <script>
 gsap.utils.toArray(".tool-content section, .related").forEach(el =>
